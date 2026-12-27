@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "cover-area",
+  "name": "Cover Area",
+  "category": "images",
+  "description": "Replace private details with opaque pixels. Export a flattened PNG.",
+  "keywords": [
+    "rectangle",
+    "block",
+    "hide",
+    "mask",
+    "redact",
+    "pixelate",
+    "blur",
+    "privacy",
+    "remove",
+    "sensitive"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "region",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "left": {
+        "type": "number",
+        "title": "Left (%)",
+        "default": 26.0,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "top": {
+        "type": "number",
+        "title": "Top (%)",
+        "default": 38.0,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "right": {
+        "type": "number",
+        "title": "Right (%)",
+        "default": 74.0,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "bottom": {
+        "type": "number",
+        "title": "Bottom (%)",
+        "default": 62.0,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "effect": {
+        "type": "string",
+        "title": "Mode",
+        "default": "solid",
+        "enum": [
+          "solid",
+          "blur",
+          "pixelate"
+        ],
+        "ui": {
+          "labels": {
+            "solid": "Opaque cover",
+            "blur": "Blur effect · unsafe for privacy",
+            "pixelate": "Pixelate effect · unsafe for privacy"
+          }
+        }
+      },
+      "color": {
+        "type": "string",
+        "title": "Cover colour",
+        "default": "#111111",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "effect": [
+              "solid"
+            ]
+          }
+        }
+      },
+      "strength": {
+        "type": "integer",
+        "title": "Effect strength",
+        "default": 15,
+        "minimum": 2,
+        "maximum": 80,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "effect": [
+              "blur",
+              "pixelate"
+            ]
+          }
+        }
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "left",
+      "top",
+      "right",
+      "bottom",
+      "effect",
+      "color",
+      "strength"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Cover"
+  },
+  "limits": {
+    "files": 1
+  }
+}

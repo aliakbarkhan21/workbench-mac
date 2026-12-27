@@ -1,0 +1,312 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "unit-converter",
+  "name": "Unit Converter",
+  "category": "utilities",
+  "description": "Convert length, weight, temperature and more.",
+  "keywords": [
+    "metric",
+    "imperial",
+    "kg",
+    "miles",
+    "celsius",
+    "litres",
+    "bytes",
+    "pressure"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "value": {
+        "type": "number",
+        "title": "Value",
+        "default": 1
+      },
+      "type": {
+        "type": "string",
+        "title": "Type",
+        "default": "length",
+        "ui": {
+          "control": "select"
+        },
+        "enum": [
+          "length",
+          "mass",
+          "temperature",
+          "area",
+          "volume",
+          "speed",
+          "time",
+          "data",
+          "energy",
+          "pressure"
+        ]
+      },
+      "length": {
+        "type": "string",
+        "title": "From",
+        "default": "Metres (m)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "length"
+            ]
+          }
+        },
+        "enum": [
+          "Metres (m)",
+          "Kilometres (km)",
+          "Centimetres (cm)",
+          "Millimetres (mm)",
+          "Micrometres (µm)",
+          "Inches (in)",
+          "Feet (ft)",
+          "Yards (yd)",
+          "Miles (mi)",
+          "Nautical miles (nmi)"
+        ]
+      },
+      "mass": {
+        "type": "string",
+        "title": "From",
+        "default": "Kilograms (kg)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "mass"
+            ]
+          }
+        },
+        "enum": [
+          "Kilograms (kg)",
+          "Grams (g)",
+          "Milligrams (mg)",
+          "Tonnes (t)",
+          "Pounds (lb)",
+          "Ounces (oz)",
+          "Stone (st)",
+          "US tons"
+        ]
+      },
+      "temperature": {
+        "type": "string",
+        "title": "From",
+        "default": "Celsius (°C)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "temperature"
+            ]
+          }
+        },
+        "enum": [
+          "Celsius (°C)",
+          "Fahrenheit (°F)",
+          "Kelvin (K)"
+        ]
+      },
+      "area": {
+        "type": "string",
+        "title": "From",
+        "default": "Square metres (m²)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "area"
+            ]
+          }
+        },
+        "enum": [
+          "Square metres (m²)",
+          "Square kilometres (km²)",
+          "Square centimetres (cm²)",
+          "Hectares (ha)",
+          "Square inches (in²)",
+          "Square feet (ft²)",
+          "Acres",
+          "Square miles (mi²)"
+        ]
+      },
+      "volume": {
+        "type": "string",
+        "title": "From",
+        "default": "Cubic metres (m³)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "volume"
+            ]
+          }
+        },
+        "enum": [
+          "Cubic metres (m³)",
+          "Litres (L)",
+          "Millilitres (mL)",
+          "US gallons",
+          "US quarts",
+          "US cups",
+          "US fluid ounces",
+          "US tablespoons",
+          "US teaspoons",
+          "Imperial gallons",
+          "Imperial pints",
+          "Imperial fluid ounces"
+        ]
+      },
+      "speed": {
+        "type": "string",
+        "title": "From",
+        "default": "Metres per second (m/s)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "speed"
+            ]
+          }
+        },
+        "enum": [
+          "Metres per second (m/s)",
+          "Kilometres per hour (km/h)",
+          "Miles per hour (mph)",
+          "Knots (kn)",
+          "Feet per second (ft/s)"
+        ]
+      },
+      "time": {
+        "type": "string",
+        "title": "From",
+        "default": "Seconds",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "time"
+            ]
+          }
+        },
+        "enum": [
+          "Seconds",
+          "Milliseconds",
+          "Minutes",
+          "Hours",
+          "Days",
+          "Weeks",
+          "Years (365.25 days)"
+        ]
+      },
+      "data": {
+        "type": "string",
+        "title": "From",
+        "default": "Bytes (B)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "data"
+            ]
+          }
+        },
+        "enum": [
+          "Bytes (B)",
+          "Bits (b)",
+          "Kilobytes (kB)",
+          "Megabytes (MB)",
+          "Gigabytes (GB)",
+          "Terabytes (TB)",
+          "Kibibytes (KiB)",
+          "Mebibytes (MiB)",
+          "Gibibytes (GiB)",
+          "Tebibytes (TiB)"
+        ]
+      },
+      "energy": {
+        "type": "string",
+        "title": "From",
+        "default": "Joules (J)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "energy"
+            ]
+          }
+        },
+        "enum": [
+          "Joules (J)",
+          "Kilojoules (kJ)",
+          "Kilocalories (kcal)",
+          "Watt hours (Wh)",
+          "Kilowatt hours (kWh)",
+          "British thermal units (BTU)"
+        ]
+      },
+      "pressure": {
+        "type": "string",
+        "title": "From",
+        "default": "Pascals (Pa)",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "type": [
+              "pressure"
+            ]
+          }
+        },
+        "enum": [
+          "Pascals (Pa)",
+          "Kilopascals (kPa)",
+          "Bar",
+          "Atmospheres (atm)",
+          "Pounds per square inch (psi)",
+          "Millimetres of mercury (mmHg)"
+        ]
+      }
+    },
+    "required": [
+      "value",
+      "type",
+      "length",
+      "mass",
+      "temperature",
+      "area",
+      "volume",
+      "speed",
+      "time",
+      "data",
+      "energy",
+      "pressure"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

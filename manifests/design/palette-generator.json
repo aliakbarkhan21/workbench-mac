@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "palette-generator",
+  "name": "Palette Generator",
+  "category": "design",
+  "description": "Build shades or harmonies from one color.",
+  "keywords": [
+    "colour",
+    "tints",
+    "shades",
+    "complementary",
+    "triadic",
+    "scheme"
+  ],
+  "icon": "palette",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "color": {
+        "type": "string",
+        "title": "Base color",
+        "default": "#2743b8",
+        "ui": {
+          "control": "swatch"
+        }
+      },
+      "type": {
+        "type": "string",
+        "title": "Type",
+        "default": "shades",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "split": "Split complementary"
+          }
+        },
+        "enum": [
+          "shades",
+          "complementary",
+          "analogous",
+          "triadic",
+          "split",
+          "square"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "title": "Variable name",
+        "default": "brand"
+      }
+    },
+    "required": [
+      "color",
+      "type",
+      "name"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "swatches",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

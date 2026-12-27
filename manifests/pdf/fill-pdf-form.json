@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "fill-pdf-form",
+  "name": "Fill PDF Form",
+  "category": "pdf",
+  "description": "Type into the form fields of a PDF.",
+  "keywords": [
+    "fields",
+    "acroform",
+    "complete",
+    "flatten",
+    "application"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 1,
+    "reorderable": false,
+    "preview": "contents"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "values": {
+        "type": "string",
+        "title": "Values",
+        "default": "",
+        "maxLength": 100000,
+        "ui": {
+          "control": "entries"
+        }
+      },
+      "flatten": {
+        "type": "boolean",
+        "title": "Lock the answers into the page",
+        "default": false
+      }
+    },
+    "required": [
+      "values",
+      "flatten"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Fill"
+  }
+}

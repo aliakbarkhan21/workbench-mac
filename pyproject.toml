@@ -1,0 +1,20 @@
+[project]
+name = "workbench"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "pillow",
+    "pikepdf",
+    "jsonschema",
+    "pillow-heif>=1.9.0",
+    "pymupdf>=1.28.2,<2",
+]
+
+[dependency-groups]
+dev = ["pytest","httpx2","ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

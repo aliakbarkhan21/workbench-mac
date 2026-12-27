@@ -1,0 +1,78 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "ocr-pdf",
+  "name": "OCR PDF",
+  "category": "pdf",
+  "description": "Make scanned pages searchable. Reads printed English.",
+  "keywords": [
+    "scan",
+    "recognize",
+    "text",
+    "searchable",
+    "tesseract",
+    "read"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "Pages that already have text are left alone. Expect a few seconds per page, and check names and numbers yourself."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "output": {
+        "type": "string",
+        "title": "Result",
+        "default": "pdf",
+        "enum": [
+          "pdf",
+          "text"
+        ],
+        "ui": {
+          "labels": {
+            "pdf": "Searchable PDF",
+            "text": "Text file"
+          }
+        }
+      }
+    },
+    "required": [
+      "output"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Recognize"
+  },
+  "limits": {
+    "timeoutSeconds": 3600
+  }
+}

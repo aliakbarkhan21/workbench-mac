@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "create-zip",
+  "name": "Create ZIP",
+  "category": "files",
+  "description": "Pack files into one ZIP archive.",
+  "keywords": [
+    "archive",
+    "compress",
+    "pack",
+    "bundle",
+    "zip"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "*/*",
+        "extensions": []
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Archive name",
+        "default": "archive",
+        "maxLength": 100,
+        "minLength": 1
+      },
+      "compression": {
+        "type": "string",
+        "title": "Compression",
+        "default": "deflate",
+        "enum": [
+          "deflate",
+          "store"
+        ],
+        "ui": {
+          "labels": {
+            "deflate": "Compress",
+            "store": "Store without compressing"
+          }
+        }
+      }
+    },
+    "required": [
+      "name",
+      "compression"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Create"
+  },
+  "limits": {
+    "files": 500
+  }
+}

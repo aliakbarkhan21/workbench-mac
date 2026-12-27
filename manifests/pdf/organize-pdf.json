@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "organize-pdf",
+  "name": "Organize PDF",
+  "category": "pdf",
+  "description": "Reorder, rotate, remove or extract pages.",
+  "keywords": [
+    "reorder",
+    "rotate",
+    "delete",
+    "extract",
+    "reverse",
+    "odd",
+    "even",
+    "pages",
+    "move",
+    "turn"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "organizer",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 1,
+    "reorderable": false,
+    "preview": "contents",
+    "hint": "Drag pages to reorder them. Select pages to rotate, remove or keep them. Your PDF stays unchanged."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 60000,
+        "pattern": "^(\\d{1,5}(r(90|180|270))?(,\\d{1,5}(r(90|180|270))?)*)?$",
+        "ui": {
+          "control": "entries"
+        }
+      }
+    },
+    "required": [
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Save"
+  }
+}

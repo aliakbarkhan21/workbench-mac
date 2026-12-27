@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "pdf-to-images",
+  "name": "PDF to Images",
+  "category": "pdf",
+  "description": "Export pages as PNG or JPEG pictures.",
+  "keywords": [
+    "convert",
+    "jpg",
+    "png",
+    "render",
+    "export",
+    "pages"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "png",
+        "enum": [
+          "png",
+          "jpeg"
+        ],
+        "ui": {
+          "labels": {
+            "png": "PNG",
+            "jpeg": "JPEG"
+          }
+        }
+      },
+      "dpi": {
+        "type": "integer",
+        "title": "Resolution (dpi)",
+        "default": 150,
+        "minimum": 36,
+        "maximum": 600
+      },
+      "quality": {
+        "type": "integer",
+        "title": "Quality",
+        "default": 90,
+        "minimum": 1,
+        "maximum": 100,
+        "ui": {
+          "showWhen": {
+            "format": [
+              "jpeg"
+            ]
+          },
+          "control": "slider",
+          "unit": "%"
+        }
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "All, or 1-3, 5, odd"
+        }
+      }
+    },
+    "required": [
+      "format",
+      "dpi",
+      "quality",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Export"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "redact-pdf",
+  "name": "Redact PDF",
+  "category": "pdf",
+  "description": "Permanently remove private text or areas from a PDF.",
+  "keywords": [
+    "remove",
+    "black",
+    "censor",
+    "private",
+    "hide",
+    "sanitize",
+    "email",
+    "phone",
+    "card"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "Separate several words with semicolons. The content is deleted, not covered, and the result is searched to confirm it. Read the copy before you share it."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Remove",
+        "default": "text",
+        "enum": [
+          "text",
+          "area"
+        ],
+        "ui": {
+          "labels": {
+            "text": "Text and private details",
+            "area": "An area of the page"
+          }
+        }
+      },
+      "terms": {
+        "type": "string",
+        "title": "Text to remove",
+        "default": "",
+        "maxLength": 2000,
+        "ui": {
+          "placeholder": "Name; address; number",
+          "showWhen": {
+            "mode": [
+              "text"
+            ]
+          }
+        }
+      },
+      "emails": {
+        "type": "boolean",
+        "title": "Email addresses",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "text"
+            ]
+          }
+        }
+      },
+      "phones": {
+        "type": "boolean",
+        "title": "Phone numbers",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "text"
+            ]
+          }
+        }
+      },
+      "cards": {
+        "type": "boolean",
+        "title": "Card numbers",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "text"
+            ]
+          }
+        }
+      },
+      "left": {
+        "type": "integer",
+        "title": "Left (%)",
+        "default": 10,
+        "minimum": 0,
+        "maximum": 100,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "area"
+            ]
+          }
+        }
+      },
+      "top": {
+        "type": "integer",
+        "title": "Top (%)",
+        "default": 10,
+        "minimum": 0,
+        "maximum": 100,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "area"
+            ]
+          }
+        }
+      },
+      "right": {
+        "type": "integer",
+        "title": "Right (%)",
+        "default": 90,
+        "minimum": 0,
+        "maximum": 100,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "area"
+            ]
+          }
+        }
+      },
+      "bottom": {
+        "type": "integer",
+        "title": "Bottom (%)",
+        "default": 20,
+        "minimum": 0,
+        "maximum": 100,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "area"
+            ]
+          }
+        }
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "All, or 1-3, 5",
+          "showWhen": {
+            "mode": [
+              "area"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "mode",
+      "terms",
+      "emails",
+      "phones",
+      "cards",
+      "left",
+      "top",
+      "right",
+      "bottom",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Redact"
+  }
+}

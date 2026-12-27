@@ -1,0 +1,122 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "shadow-generator",
+  "name": "Shadow Generator",
+  "category": "design",
+  "description": "Design a CSS box shadow.",
+  "keywords": [
+    "box-shadow",
+    "elevation",
+    "depth",
+    "blur"
+  ],
+  "icon": "palette",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "x": {
+        "type": "integer",
+        "title": "Horizontal",
+        "default": 0,
+        "ui": {
+          "control": "slider",
+          "unit": "px"
+        },
+        "minimum": -100,
+        "maximum": 100
+      },
+      "y": {
+        "type": "integer",
+        "title": "Vertical",
+        "default": 8,
+        "ui": {
+          "control": "slider",
+          "unit": "px"
+        },
+        "minimum": -100,
+        "maximum": 100
+      },
+      "blur": {
+        "type": "integer",
+        "title": "Blur",
+        "default": 24,
+        "ui": {
+          "control": "slider",
+          "unit": "px"
+        },
+        "minimum": 0,
+        "maximum": 200
+      },
+      "spread": {
+        "type": "integer",
+        "title": "Spread",
+        "default": 0,
+        "ui": {
+          "control": "slider",
+          "unit": "px"
+        },
+        "minimum": -100,
+        "maximum": 100
+      },
+      "opacity": {
+        "type": "integer",
+        "title": "Opacity",
+        "default": 20,
+        "ui": {
+          "control": "slider",
+          "unit": "%"
+        },
+        "minimum": 0,
+        "maximum": 100
+      },
+      "color": {
+        "type": "string",
+        "title": "Color",
+        "default": "#000000",
+        "ui": {
+          "control": "swatch"
+        }
+      },
+      "inset": {
+        "type": "boolean",
+        "title": "Inside the box",
+        "default": false
+      }
+    },
+    "required": [
+      "x",
+      "y",
+      "blur",
+      "spread",
+      "opacity",
+      "color",
+      "inset"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "code",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "label": "CSS"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

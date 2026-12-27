@@ -1,0 +1,139 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "data-converter",
+  "name": "Data Converter",
+  "category": "developer",
+  "description": "Convert between JSON, YAML and CSV.",
+  "keywords": [
+    "json",
+    "yaml",
+    "yml",
+    "csv",
+    "table",
+    "transform"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "application/json",
+        "extensions": [
+          ".json"
+        ]
+      },
+      {
+        "mime": "text/yaml",
+        "extensions": [
+          ".yaml",
+          ".yml"
+        ]
+      },
+      {
+        "mime": "text/csv",
+        "extensions": [
+          ".csv"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "editor": "code",
+    "placeholder": "Paste JSON, YAML or CSV here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "from": {
+        "type": "string",
+        "title": "From",
+        "default": "json",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "json": "JSON",
+            "yaml": "YAML",
+            "csv": "CSV"
+          }
+        },
+        "enum": [
+          "json",
+          "yaml",
+          "csv"
+        ]
+      },
+      "to": {
+        "type": "string",
+        "title": "To",
+        "default": "yaml",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "json": "JSON",
+            "yaml": "YAML",
+            "csv": "CSV"
+          }
+        },
+        "enum": [
+          "json",
+          "yaml",
+          "csv"
+        ]
+      },
+      "header": {
+        "type": "boolean",
+        "title": "First row is a header",
+        "default": true,
+        "ui": {
+          "showWhen": {
+            "from": [
+              "csv"
+            ]
+          }
+        }
+      },
+      "types": {
+        "type": "boolean",
+        "title": "Detect numbers and true/false",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "from": [
+              "csv"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "from",
+      "to",
+      "header",
+      "types"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "code",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "label": "data"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

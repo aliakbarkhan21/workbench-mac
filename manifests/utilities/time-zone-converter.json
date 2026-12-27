@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "time-zone-converter",
+  "name": "Time Zone Converter",
+  "category": "utilities",
+  "description": "See one moment in several time zones.",
+  "keywords": [
+    "world clock",
+    "utc",
+    "gmt",
+    "meeting",
+    "timezone"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "time": {
+        "type": "string",
+        "title": "Date and time",
+        "ui": {
+          "control": "datetime"
+        }
+      },
+      "from": {
+        "type": "string",
+        "title": "In",
+        "ui": {
+          "control": "timezone"
+        }
+      },
+      "first": {
+        "type": "string",
+        "title": "Compare with",
+        "default": "UTC",
+        "ui": {
+          "control": "timezone"
+        }
+      },
+      "second": {
+        "type": "string",
+        "title": "And",
+        "default": "Europe/London",
+        "ui": {
+          "control": "timezone"
+        }
+      },
+      "third": {
+        "type": "string",
+        "title": "And also",
+        "default": "America/New_York",
+        "ui": {
+          "control": "timezone"
+        }
+      }
+    },
+    "required": [
+      "time",
+      "from",
+      "first",
+      "second",
+      "third"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

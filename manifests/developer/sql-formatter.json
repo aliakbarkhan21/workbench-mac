@@ -1,0 +1,126 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "sql-formatter",
+  "name": "SQL Formatter",
+  "category": "developer",
+  "description": "Indent and tidy SQL queries.",
+  "keywords": [
+    "query",
+    "pretty",
+    "database",
+    "postgres",
+    "mysql"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".sql",
+          ".txt"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "label": "SQL",
+    "editor": "code"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dialect": {
+        "type": "string",
+        "title": "Dialect",
+        "default": "sql",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "sql": "Standard SQL",
+            "postgresql": "PostgreSQL",
+            "mysql": "MySQL",
+            "mariadb": "MariaDB",
+            "sqlite": "SQLite",
+            "transactsql": "SQL Server",
+            "bigquery": "BigQuery",
+            "snowflake": "Snowflake",
+            "duckdb": "DuckDB"
+          }
+        },
+        "enum": [
+          "sql",
+          "postgresql",
+          "mysql",
+          "mariadb",
+          "sqlite",
+          "transactsql",
+          "bigquery",
+          "snowflake",
+          "duckdb"
+        ]
+      },
+      "keywords": {
+        "type": "string",
+        "title": "Keywords",
+        "default": "upper",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "upper": "UPPERCASE",
+            "lower": "lowercase",
+            "preserve": "Keep as written"
+          }
+        },
+        "enum": [
+          "upper",
+          "lower",
+          "preserve"
+        ]
+      },
+      "indent": {
+        "type": "string",
+        "title": "Indentation",
+        "default": "2 spaces",
+        "ui": {
+          "control": "select"
+        },
+        "enum": [
+          "2 spaces",
+          "4 spaces",
+          "tabs"
+        ]
+      }
+    },
+    "required": [
+      "dialect",
+      "keywords",
+      "indent"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "code",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "filename": "query.sql"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 1000000,
+    "files": 1
+  }
+}

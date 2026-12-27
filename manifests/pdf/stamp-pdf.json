@@ -1,0 +1,208 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "stamp-pdf",
+  "name": "Stamp and Sign",
+  "category": "pdf",
+  "description": "Place text or your signature picture on pages.",
+  "keywords": [
+    "signature",
+    "sign",
+    "initials",
+    "overlay",
+    "add",
+    "text",
+    "image",
+    "date",
+    "approve"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      },
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "For a signature, choose Picture and add a PNG with a clear background together with your PDF. This places a picture. It is not a digital certificate."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mark": {
+        "type": "string",
+        "title": "Add",
+        "default": "text",
+        "enum": [
+          "text",
+          "image"
+        ],
+        "ui": {
+          "labels": {
+            "text": "Text",
+            "image": "Picture or signature"
+          }
+        }
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "default": "",
+        "maxLength": 120,
+        "ui": {
+          "placeholder": "Approved, 27 December",
+          "showWhen": {
+            "mark": [
+              "text"
+            ]
+          }
+        }
+      },
+      "color": {
+        "type": "string",
+        "title": "Text color",
+        "default": "#111111",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "mark": [
+              "text"
+            ]
+          }
+        }
+      },
+      "position": {
+        "type": "string",
+        "title": "Position",
+        "default": "bottom right",
+        "enum": [
+          "top left",
+          "top center",
+          "top right",
+          "center",
+          "bottom left",
+          "bottom center",
+          "bottom right"
+        ],
+        "ui": {
+          "labels": {
+            "top left": "Top left",
+            "top center": "Top center",
+            "top right": "Top right",
+            "center": "Center",
+            "bottom left": "Bottom left",
+            "bottom center": "Bottom center",
+            "bottom right": "Bottom right"
+          }
+        }
+      },
+      "width": {
+        "type": "integer",
+        "title": "Width",
+        "default": 25,
+        "minimum": 2,
+        "maximum": 100,
+        "ui": {
+          "control": "slider",
+          "unit": "%"
+        }
+      },
+      "margin": {
+        "type": "integer",
+        "title": "Distance from edge (mm)",
+        "default": 15,
+        "minimum": 0,
+        "maximum": 150
+      },
+      "opacity": {
+        "type": "integer",
+        "title": "Opacity",
+        "default": 100,
+        "minimum": 1,
+        "maximum": 100,
+        "ui": {
+          "control": "slider",
+          "unit": "%"
+        }
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "last",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "last, all, or 1-3"
+        }
+      }
+    },
+    "required": [
+      "mark",
+      "text",
+      "color",
+      "position",
+      "width",
+      "margin",
+      "opacity",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Stamp"
+  }
+}

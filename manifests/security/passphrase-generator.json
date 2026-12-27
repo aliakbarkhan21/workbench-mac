@@ -1,0 +1,93 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "passphrase-generator",
+  "name": "Passphrase Generator",
+  "category": "security",
+  "description": "Create memorable passphrases from random words.",
+  "keywords": [
+    "diceware",
+    "words",
+    "password",
+    "memorable"
+  ],
+  "icon": "shield-check",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "words": {
+        "type": "integer",
+        "title": "Words",
+        "default": 6,
+        "ui": {
+          "control": "slider"
+        },
+        "minimum": 4,
+        "maximum": 12
+      },
+      "separator": {
+        "type": "string",
+        "title": "Separator",
+        "default": "hyphen",
+        "ui": {
+          "control": "select"
+        },
+        "enum": [
+          "hyphen",
+          "space",
+          "period",
+          "underscore"
+        ]
+      },
+      "capitals": {
+        "type": "boolean",
+        "title": "Capitalize words",
+        "default": false
+      },
+      "number": {
+        "type": "boolean",
+        "title": "Add a number",
+        "default": false
+      },
+      "count": {
+        "type": "integer",
+        "title": "Amount",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "words",
+      "separator",
+      "capitals",
+      "number",
+      "count"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true,
+    "verb": "Generate"
+  }
+}

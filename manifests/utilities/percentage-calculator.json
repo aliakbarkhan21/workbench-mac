@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "percentage-calculator",
+  "name": "Percentage Calculator",
+  "category": "utilities",
+  "description": "Work out shares, changes and markups.",
+  "keywords": [
+    "percent",
+    "increase",
+    "decrease",
+    "discount",
+    "ratio"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "x": {
+        "type": "number",
+        "title": "First number",
+        "default": 15
+      },
+      "y": {
+        "type": "number",
+        "title": "Second number",
+        "default": 200
+      }
+    },
+    "required": [
+      "x",
+      "y"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

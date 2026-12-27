@@ -1,0 +1,89 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "extract-pdf-text",
+  "name": "Extract PDF Text",
+  "category": "pdf",
+  "description": "Save the text of a PDF as a plain text file.",
+  "keywords": [
+    "copy",
+    "txt",
+    "convert",
+    "read",
+    "content"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "order": {
+        "type": "string",
+        "title": "Reading order",
+        "default": "natural",
+        "enum": [
+          "natural",
+          "position"
+        ],
+        "ui": {
+          "labels": {
+            "natural": "As stored in the PDF",
+            "position": "Top to bottom"
+          }
+        }
+      },
+      "marks": {
+        "type": "boolean",
+        "title": "Mark where each page starts",
+        "default": true
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "All, or 1-3, 5, odd"
+        }
+      }
+    },
+    "required": [
+      "order",
+      "marks",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Extract"
+  }
+}

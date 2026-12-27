@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "duplicate-finder",
+  "name": "Duplicate Finder",
+  "category": "files",
+  "description": "Find files with identical content. Nothing is changed or deleted.",
+  "keywords": [
+    "duplicate",
+    "same",
+    "identical",
+    "copies",
+    "compare",
+    "repeat"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "*/*",
+        "extensions": []
+      }
+    ],
+    "multiple": true,
+    "minFiles": 2,
+    "reorderable": false,
+    "hint": "Add at least two files. Names don't matter, only content. This tool reports matches and never deletes anything."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {},
+    "required": []
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Find"
+  },
+  "limits": {
+    "files": 500
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "image-stitcher",
+  "name": "Image Stitcher",
+  "category": "images",
+  "description": "Stack images or arrange a contact sheet in the order shown.",
+  "keywords": [
+    "combine",
+    "join",
+    "grid",
+    "stitch",
+    "stack",
+    "stitcher",
+    "contact",
+    "sheet",
+    "merge",
+    "screenshots",
+    "collage",
+    "spacing",
+    "horizontal",
+    "vertical"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 2,
+    "reorderable": true
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "layout": {
+        "type": "string",
+        "title": "Layout",
+        "default": "vertical",
+        "enum": [
+          "vertical",
+          "horizontal",
+          "grid"
+        ],
+        "ui": {
+          "labels": {
+            "grid": "Contact sheet"
+          }
+        }
+      },
+      "columns": {
+        "type": "integer",
+        "title": "Columns",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 20,
+        "ui": {
+          "showWhen": {
+            "layout": [
+              "grid"
+            ]
+          }
+        }
+      },
+      "spacing": {
+        "type": "integer",
+        "title": "Spacing (px)",
+        "default": 12,
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "fit": {
+        "type": "string",
+        "title": "Mismatched sizes",
+        "default": "fit",
+        "enum": [
+          "fit",
+          "pad",
+          "crop"
+        ],
+        "ui": {
+          "labels": {
+            "fit": "Scale down to fit",
+            "pad": "Keep size and pad",
+            "crop": "Crop to smallest frame"
+          }
+        }
+      },
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "png",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "png": "PNG",
+            "webp": "WebP",
+            "avif": "AVIF",
+            "jpeg": "JPEG"
+          }
+        },
+        "enum": [
+          "jpeg",
+          "png",
+          "webp",
+          "avif"
+        ]
+      },
+      "quality": {
+        "type": "integer",
+        "title": "Quality",
+        "default": 85,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "format": [
+              "jpeg",
+              "webp",
+              "avif"
+            ]
+          },
+          "unit": "%"
+        },
+        "minimum": 1,
+        "maximum": 100
+      },
+      "background": {
+        "type": "string",
+        "title": "Transparency background",
+        "default": "#ffffff",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "format": [
+              "jpeg"
+            ]
+          }
+        },
+        "pattern": "^#[a-fA-F0-9]{6}$"
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "layout",
+      "columns",
+      "spacing",
+      "fit",
+      "format",
+      "quality",
+      "background"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Stitch"
+  }
+}

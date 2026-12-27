@@ -1,0 +1,92 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "compound-interest",
+  "name": "Compound Interest",
+  "category": "utilities",
+  "description": "Project savings with regular deposits.",
+  "keywords": [
+    "investment",
+    "savings",
+    "finance",
+    "growth",
+    "rate"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "principal": {
+        "type": "number",
+        "title": "Starting amount",
+        "default": 1000,
+        "minimum": 0
+      },
+      "contribution": {
+        "type": "number",
+        "title": "Monthly contribution",
+        "default": 100,
+        "minimum": 0
+      },
+      "rate": {
+        "type": "number",
+        "title": "Annual rate (%)",
+        "default": 5,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "years": {
+        "type": "integer",
+        "title": "Years",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 100
+      },
+      "compounding": {
+        "type": "string",
+        "title": "Compounding",
+        "default": "monthly",
+        "ui": {
+          "control": "select"
+        },
+        "enum": [
+          "yearly",
+          "quarterly",
+          "monthly",
+          "daily"
+        ]
+      }
+    },
+    "required": [
+      "principal",
+      "contribution",
+      "rate",
+      "years",
+      "compounding"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

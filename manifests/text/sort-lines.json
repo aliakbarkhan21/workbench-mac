@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "sort-lines",
+  "name": "Sort Lines",
+  "category": "text",
+  "description": "Sort lines or reverse their order.",
+  "keywords": [
+    "alphabetical",
+    "order",
+    "reverse",
+    "list",
+    "natural"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "order": {
+        "type": "string",
+        "title": "Order",
+        "default": "ascending",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "ascending": "A to Z",
+            "descending": "Z to A",
+            "reverse": "Reverse current order",
+            "shortest": "Shortest first",
+            "longest": "Longest first"
+          }
+        },
+        "enum": [
+          "ascending",
+          "descending",
+          "reverse",
+          "shortest",
+          "longest"
+        ]
+      },
+      "numbers": {
+        "type": "boolean",
+        "title": "Sort numbers by value",
+        "default": true,
+        "ui": {
+          "showWhen": {
+            "order": [
+              "ascending",
+              "descending"
+            ]
+          }
+        }
+      },
+      "case": {
+        "type": "boolean",
+        "title": "Match case",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "order": [
+              "ascending",
+              "descending"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "order",
+      "numbers",
+      "case"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "word-counter",
+  "name": "Word Counter",
+  "category": "text",
+  "description": "Count words, characters and reading time.",
+  "keywords": [
+    "characters",
+    "letters",
+    "sentences",
+    "paragraphs",
+    "length"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "reading": {
+        "type": "integer",
+        "title": "Reading words per minute",
+        "default": 200,
+        "minimum": 50,
+        "maximum": 1000
+      },
+      "speaking": {
+        "type": "integer",
+        "title": "Speaking words per minute",
+        "default": 130,
+        "minimum": 50,
+        "maximum": 400
+      }
+    },
+    "required": [
+      "reading",
+      "speaking"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

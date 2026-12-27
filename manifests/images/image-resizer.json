@@ -1,0 +1,274 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "image-resizer",
+  "name": "Image Resizer",
+  "category": "images",
+  "description": "Resize proportionally or fit a social size.",
+  "keywords": [
+    "resize",
+    "scale",
+    "smaller",
+    "social",
+    "dimensions",
+    "instagram",
+    "youtube",
+    "twitter",
+    "linkedin",
+    "banner",
+    "thumbnail",
+    "ratio",
+    "percentage",
+    "batch"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "size": {
+        "type": "string",
+        "title": "Size",
+        "default": "width",
+        "enum": [
+          "width",
+          "height",
+          "percent",
+          "custom",
+          "1080x1080",
+          "1080x1350",
+          "1080x1920",
+          "1600x900",
+          "1500x500",
+          "1200x627",
+          "1584x396",
+          "1280x720",
+          "2560x1440",
+          "1200x630"
+        ],
+        "ui": {
+          "labels": {
+            "width": "Width only",
+            "height": "Height only",
+            "percent": "Percentage",
+            "custom": "Custom box",
+            "1080x1080": "Instagram square · 1080 × 1080",
+            "1080x1350": "Instagram portrait · 1080 × 1350",
+            "1080x1920": "Story · 1080 × 1920",
+            "1600x900": "X post · 1600 × 900",
+            "1500x500": "X header · 1500 × 500",
+            "1200x627": "LinkedIn post · 1200 × 627",
+            "1584x396": "LinkedIn banner · 1584 × 396",
+            "1280x720": "YouTube thumbnail · 1280 × 720",
+            "2560x1440": "YouTube banner · 2560 × 1440",
+            "1200x630": "Open Graph · 1200 × 630"
+          }
+        }
+      },
+      "width": {
+        "type": "integer",
+        "title": "Width (px)",
+        "default": 1024,
+        "minimum": 1,
+        "maximum": 30000,
+        "ui": {
+          "showWhen": {
+            "size": [
+              "width",
+              "custom"
+            ]
+          }
+        }
+      },
+      "height": {
+        "type": "integer",
+        "title": "Height (px)",
+        "default": 768,
+        "minimum": 1,
+        "maximum": 30000,
+        "ui": {
+          "showWhen": {
+            "size": [
+              "height",
+              "custom"
+            ]
+          }
+        }
+      },
+      "percent": {
+        "type": "integer",
+        "title": "Scale (%)",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500,
+        "ui": {
+          "showWhen": {
+            "size": [
+              "percent"
+            ]
+          }
+        }
+      },
+      "fit": {
+        "type": "string",
+        "title": "Fit",
+        "default": "crop",
+        "enum": [
+          "crop",
+          "pad",
+          "inside",
+          "stretch"
+        ],
+        "ui": {
+          "showWhen": {
+            "size": [
+              "custom",
+              "1080x1080",
+              "1080x1350",
+              "1080x1920",
+              "1600x900",
+              "1500x500",
+              "1200x627",
+              "1584x396",
+              "1280x720",
+              "2560x1440",
+              "1200x630"
+            ]
+          },
+          "labels": {
+            "crop": "Fill and crop centre",
+            "pad": "Pad to fit",
+            "inside": "Fit inside",
+            "stretch": "Stretch"
+          }
+        }
+      },
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "png",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "png": "PNG",
+            "webp": "WebP",
+            "avif": "AVIF",
+            "jpeg": "JPEG"
+          }
+        },
+        "enum": [
+          "jpeg",
+          "png",
+          "webp",
+          "avif"
+        ]
+      },
+      "quality": {
+        "type": "integer",
+        "title": "Quality",
+        "default": 85,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "format": [
+              "jpeg",
+              "webp",
+              "avif"
+            ]
+          },
+          "unit": "%"
+        },
+        "minimum": 1,
+        "maximum": 100
+      },
+      "background": {
+        "type": "string",
+        "title": "Transparency background",
+        "default": "#ffffff",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "format": [
+              "jpeg"
+            ]
+          }
+        },
+        "pattern": "^#[a-fA-F0-9]{6}$"
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "size",
+      "width",
+      "height",
+      "percent",
+      "fit",
+      "format",
+      "quality",
+      "background"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Resize"
+  }
+}

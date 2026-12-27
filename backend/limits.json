@@ -1,0 +1,8 @@
+{
+  "fileBytes": 500000000,
+  "batchBytes": 2000000000,
+  "files": 100,
+  "pixels": 100000000,
+  "pages": 3000,
+  "timeoutSeconds": 600
+}

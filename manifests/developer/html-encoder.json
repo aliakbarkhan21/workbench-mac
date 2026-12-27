@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "html-encoder",
+  "name": "HTML Encoder",
+  "category": "developer",
+  "description": "Escape or decode HTML entities.",
+  "keywords": [
+    "decode",
+    "entities",
+    "escape",
+    "ampersand"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Mode",
+        "default": "encode",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "encode",
+          "decode"
+        ]
+      },
+      "all": {
+        "type": "boolean",
+        "title": "Encode accents and symbols",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "encode"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "mode",
+      "all"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

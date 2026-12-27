@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "cron-explainer",
+  "name": "Cron Explainer",
+  "category": "developer",
+  "description": "Explain a schedule and list its next runs.",
+  "keywords": [
+    "crontab",
+    "schedule",
+    "expression",
+    "job"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "expression": {
+        "type": "string",
+        "title": "Cron expression",
+        "default": "0 9 * * 1-5"
+      },
+      "zone": {
+        "type": "string",
+        "title": "Time zone",
+        "ui": {
+          "control": "timezone"
+        }
+      }
+    },
+    "required": [
+      "expression",
+      "zone"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

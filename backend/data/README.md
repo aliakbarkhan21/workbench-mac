@@ -1,0 +1,1 @@
+`eng.traineddata` is the English model for the Tesseract engine inside PyMuPDF. It comes from the Tesseract project (Apache 2.0) through the npm package `@tesseract.js-data/eng` 1.0.0, folder `4.0.0_best_int`. Add another language by placing its file here and extending `backend/handlers/pdf/ocr_pdf.py`.

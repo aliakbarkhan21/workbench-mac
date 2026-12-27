@@ -1,0 +1,176 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "date-calculator",
+  "name": "Date Calculator",
+  "category": "utilities",
+  "description": "Count days between dates or shift a date.",
+  "keywords": [
+    "days between",
+    "duration",
+    "weekdays",
+    "add days",
+    "age"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Mode",
+        "default": "between",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "between": "Between",
+            "add": "Add or subtract"
+          }
+        },
+        "enum": [
+          "between",
+          "add"
+        ]
+      },
+      "start": {
+        "type": "string",
+        "title": "Start date",
+        "ui": {
+          "control": "date"
+        }
+      },
+      "end": {
+        "type": "string",
+        "title": "End date",
+        "ui": {
+          "control": "date",
+          "showWhen": {
+            "mode": [
+              "between"
+            ]
+          }
+        }
+      },
+      "inclusive": {
+        "type": "boolean",
+        "title": "Count the last date",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "between"
+            ]
+          }
+        }
+      },
+      "direction": {
+        "type": "string",
+        "title": "Direction",
+        "default": "add",
+        "ui": {
+          "control": "segmented",
+          "showWhen": {
+            "mode": [
+              "add"
+            ]
+          }
+        },
+        "enum": [
+          "add",
+          "subtract"
+        ]
+      },
+      "years": {
+        "type": "integer",
+        "title": "Years",
+        "default": 0,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "add"
+            ]
+          }
+        },
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "months": {
+        "type": "integer",
+        "title": "Months",
+        "default": 0,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "add"
+            ]
+          }
+        },
+        "minimum": 0,
+        "maximum": 12000
+      },
+      "weeks": {
+        "type": "integer",
+        "title": "Weeks",
+        "default": 0,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "add"
+            ]
+          }
+        },
+        "minimum": 0,
+        "maximum": 50000
+      },
+      "days": {
+        "type": "integer",
+        "title": "Days",
+        "default": 30,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "add"
+            ]
+          }
+        },
+        "minimum": 0,
+        "maximum": 400000
+      }
+    },
+    "required": [
+      "mode",
+      "start",
+      "end",
+      "inclusive",
+      "direction",
+      "years",
+      "months",
+      "weeks",
+      "days"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

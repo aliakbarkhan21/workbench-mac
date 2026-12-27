@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "extract-text",
+  "name": "Extract Links and Tags",
+  "category": "text",
+  "description": "Collect URLs, emails or hashtags.",
+  "keywords": [
+    "urls",
+    "email addresses",
+    "hashtags",
+    "scrape",
+    "find"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "type": "string",
+        "title": "Extract",
+        "default": "urls",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "urls": "URLs",
+            "emails": "Emails",
+            "hashtags": "Hashtags"
+          }
+        },
+        "enum": [
+          "urls",
+          "emails",
+          "hashtags"
+        ]
+      },
+      "unique": {
+        "type": "boolean",
+        "title": "Remove repeats",
+        "default": true
+      }
+    },
+    "required": [
+      "kind",
+      "unique"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

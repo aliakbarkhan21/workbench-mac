@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "contrast-checker",
+  "name": "Contrast Checker",
+  "category": "design",
+  "description": "Check text colors against WCAG.",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "colour",
+    "readability",
+    "aa",
+    "aaa"
+  ],
+  "icon": "palette",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text color",
+        "default": "#5b6168",
+        "ui": {
+          "control": "swatch"
+        }
+      },
+      "background": {
+        "type": "string",
+        "title": "Background color",
+        "default": "#ffffff",
+        "ui": {
+          "control": "swatch"
+        }
+      }
+    },
+    "required": [
+      "text",
+      "background"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

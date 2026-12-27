@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "regex-tester",
+  "name": "Regex Tester",
+  "category": "developer",
+  "description": "Test a pattern and inspect each match.",
+  "keywords": [
+    "regular expression",
+    "regexp",
+    "pattern",
+    "groups"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "title": "Pattern",
+        "default": "",
+        "ui": {
+          "placeholder": "\\b\\w+@\\w+\\.com\\b"
+        }
+      },
+      "case": {
+        "type": "boolean",
+        "title": "Match case",
+        "default": true
+      },
+      "multiline": {
+        "type": "boolean",
+        "title": "^ and $ match each line",
+        "default": false
+      },
+      "dot": {
+        "type": "boolean",
+        "title": "Dot matches line breaks",
+        "default": false
+      },
+      "unicode": {
+        "type": "boolean",
+        "title": "Unicode mode",
+        "default": false
+      }
+    },
+    "required": [
+      "pattern",
+      "case",
+      "multiline",
+      "dot",
+      "unicode"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "matches",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "file-inspector",
+  "name": "File Inspector",
+  "category": "files",
+  "description": "Check what files really are, whatever their extension says.",
+  "keywords": [
+    "type",
+    "mime",
+    "extension",
+    "format",
+    "detect",
+    "identify",
+    "details",
+    "info",
+    "size"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "*/*",
+        "extensions": []
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "Types come from the content, not the name. The report also lists sizes, dimensions, page counts and extensions that don't match."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {},
+    "required": []
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Inspect"
+  },
+  "limits": {
+    "files": 500
+  }
+}

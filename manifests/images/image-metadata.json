@@ -1,0 +1,148 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "image-metadata",
+  "name": "Image Metadata",
+  "category": "images",
+  "description": "Inspect photo details and strip metadata. Colour profiles stay intact.",
+  "keywords": [
+    "gps",
+    "exif",
+    "inspect",
+    "metadata",
+    "privacy",
+    "location",
+    "strip",
+    "remove",
+    "camera",
+    "xmp"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "png",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "png": "PNG",
+            "webp": "WebP",
+            "avif": "AVIF",
+            "jpeg": "JPEG"
+          }
+        },
+        "enum": [
+          "jpeg",
+          "png",
+          "webp",
+          "avif"
+        ]
+      },
+      "quality": {
+        "type": "integer",
+        "title": "Quality",
+        "default": 85,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "format": [
+              "jpeg",
+              "webp",
+              "avif"
+            ]
+          },
+          "unit": "%"
+        },
+        "minimum": 1,
+        "maximum": 100
+      },
+      "background": {
+        "type": "string",
+        "title": "Transparency background",
+        "default": "#ffffff",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "format": [
+              "jpeg"
+            ]
+          }
+        },
+        "pattern": "^#[a-fA-F0-9]{6}$"
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "format",
+      "quality",
+      "background"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Strip"
+  }
+}

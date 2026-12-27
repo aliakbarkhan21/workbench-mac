@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "text-cleaner",
+  "name": "Text Cleaner",
+  "category": "text",
+  "description": "Fix spacing, quotes and hidden characters.",
+  "keywords": [
+    "whitespace",
+    "invisible",
+    "smart quotes",
+    "line breaks",
+    "unwrap",
+    "normalize"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "trim": {
+        "type": "boolean",
+        "title": "Trim each line",
+        "default": true
+      },
+      "spaces": {
+        "type": "boolean",
+        "title": "Collapse repeated spaces",
+        "default": true
+      },
+      "blank": {
+        "type": "boolean",
+        "title": "Limit blank lines to one",
+        "default": true
+      },
+      "invisible": {
+        "type": "boolean",
+        "title": "Remove hidden characters",
+        "default": true
+      },
+      "quotes": {
+        "type": "boolean",
+        "title": "Straighten quotes and dashes",
+        "default": false
+      },
+      "join": {
+        "type": "boolean",
+        "title": "Join lines within paragraphs",
+        "default": false
+      }
+    },
+    "required": [
+      "trim",
+      "spaces",
+      "blank",
+      "invisible",
+      "quotes",
+      "join"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

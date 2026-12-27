@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "images-to-pdf",
+  "name": "Images to PDF",
+  "category": "pdf",
+  "description": "Combine pictures into one PDF, one per page.",
+  "keywords": [
+    "photos",
+    "jpg",
+    "png",
+    "heic",
+    "convert",
+    "combine",
+    "scan"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": true
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "paper": {
+        "type": "string",
+        "title": "Page size",
+        "default": "fit",
+        "enum": [
+          "fit",
+          "a4",
+          "letter"
+        ],
+        "ui": {
+          "labels": {
+            "fit": "Match each picture",
+            "a4": "A4",
+            "letter": "US Letter"
+          }
+        }
+      },
+      "margin": {
+        "type": "integer",
+        "title": "Margin (mm)",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 50
+      }
+    },
+    "required": [
+      "paper",
+      "margin"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Create"
+  }
+}

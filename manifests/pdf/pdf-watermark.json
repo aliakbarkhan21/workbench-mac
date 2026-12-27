@@ -1,0 +1,186 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "pdf-watermark",
+  "name": "PDF Watermark",
+  "category": "pdf",
+  "description": "Put text or a logo across the middle of pages.",
+  "keywords": [
+    "draft",
+    "confidential",
+    "logo",
+    "mark",
+    "overlay",
+    "text"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      },
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "For a logo, choose Picture and add the image together with your PDFs."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mark": {
+        "type": "string",
+        "title": "Watermark",
+        "default": "text",
+        "enum": [
+          "text",
+          "image"
+        ],
+        "ui": {
+          "labels": {
+            "text": "Text",
+            "image": "Picture"
+          }
+        }
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "default": "DRAFT",
+        "maxLength": 100,
+        "ui": {
+          "showWhen": {
+            "mark": [
+              "text"
+            ]
+          }
+        }
+      },
+      "color": {
+        "type": "string",
+        "title": "Text color",
+        "default": "#808080",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "mark": [
+              "text"
+            ]
+          }
+        }
+      },
+      "angle": {
+        "type": "string",
+        "title": "Direction",
+        "default": "diagonal",
+        "enum": [
+          "diagonal",
+          "level"
+        ],
+        "ui": {
+          "labels": {
+            "diagonal": "Diagonal",
+            "level": "Level"
+          }
+        }
+      },
+      "scale": {
+        "type": "integer",
+        "title": "Size",
+        "default": 80,
+        "minimum": 10,
+        "maximum": 130,
+        "ui": {
+          "control": "slider",
+          "unit": "%"
+        }
+      },
+      "opacity": {
+        "type": "integer",
+        "title": "Opacity",
+        "default": 30,
+        "minimum": 1,
+        "maximum": 100,
+        "ui": {
+          "control": "slider",
+          "unit": "%"
+        }
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "All, or 1-3, 5, odd"
+        }
+      }
+    },
+    "required": [
+      "mark",
+      "text",
+      "color",
+      "angle",
+      "scale",
+      "opacity",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Watermark"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "base64-encoder",
+  "name": "Base64 Encoder",
+  "category": "developer",
+  "description": "Encode or decode Base64 text.",
+  "keywords": [
+    "decode",
+    "base64url",
+    "binary"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Mode",
+        "default": "encode",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "encode",
+          "decode"
+        ]
+      },
+      "url": {
+        "type": "boolean",
+        "title": "URL-safe alphabet",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "encode"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "mode",
+      "url"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

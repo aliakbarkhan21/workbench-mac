@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "merge-pdf",
+  "name": "Merge PDF",
+  "category": "pdf",
+  "description": "Combine PDFs in the order you choose.",
+  "keywords": [
+    "combine",
+    "join",
+    "concatenate",
+    "pages"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 2,
+    "reorderable": true,
+    "hint": "Add at least two PDFs. Use the arrows to set the merge order. All pages are included."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {},
+    "required": []
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Merge"
+  }
+}

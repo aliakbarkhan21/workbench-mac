@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "aspect-ratio",
+  "name": "Aspect Ratio",
+  "category": "utilities",
+  "description": "Simplify a ratio and scale its size.",
+  "keywords": [
+    "dimensions",
+    "width",
+    "height",
+    "resize",
+    "16:9"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "width": {
+        "type": "number",
+        "title": "Width",
+        "default": 1920,
+        "minimum": 0.001
+      },
+      "height": {
+        "type": "number",
+        "title": "Height",
+        "default": 1080,
+        "minimum": 0.001
+      },
+      "side": {
+        "type": "string",
+        "title": "New size sets",
+        "default": "width",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "width",
+          "height"
+        ]
+      },
+      "size": {
+        "type": "number",
+        "title": "New size",
+        "default": 1280,
+        "minimum": 0.001
+      }
+    },
+    "required": [
+      "width",
+      "height",
+      "side",
+      "size"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

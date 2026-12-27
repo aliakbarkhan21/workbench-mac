@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "timestamp-converter",
+  "name": "Timestamp Converter",
+  "category": "developer",
+  "description": "Convert Unix time to dates and back.",
+  "keywords": [
+    "unix",
+    "epoch",
+    "iso 8601",
+    "date",
+    "milliseconds"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "value": {
+        "type": "string",
+        "title": "Timestamp or date",
+        "default": "",
+        "ui": {
+          "placeholder": "Now"
+        }
+      },
+      "unit": {
+        "type": "string",
+        "title": "Timestamp unit",
+        "default": "auto",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "auto": "Detect from size"
+          }
+        },
+        "enum": [
+          "auto",
+          "seconds",
+          "milliseconds",
+          "microseconds",
+          "nanoseconds"
+        ]
+      },
+      "zone": {
+        "type": "string",
+        "title": "Time zone",
+        "ui": {
+          "control": "timezone"
+        }
+      }
+    },
+    "required": [
+      "value",
+      "unit",
+      "zone"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

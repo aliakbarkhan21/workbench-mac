@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "markdown-editor",
+  "name": "Markdown Editor",
+  "category": "text",
+  "description": "Write Markdown with a live preview.",
+  "keywords": [
+    "md",
+    "html",
+    "notes",
+    "readme",
+    "render"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".md",
+          ".markdown",
+          ".txt"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "label": "Markdown",
+    "placeholder": "Write or paste Markdown here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "show": {
+        "type": "string",
+        "title": "Show",
+        "default": "preview",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "html": "HTML"
+          }
+        },
+        "enum": [
+          "preview",
+          "html"
+        ]
+      },
+      "breaks": {
+        "type": "boolean",
+        "title": "Keep single line breaks",
+        "default": false
+      }
+    },
+    "required": [
+      "show",
+      "breaks"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "label": "HTML"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "interleave-scans",
+  "name": "Interleave Scans",
+  "category": "pdf",
+  "description": "Merge separate scans of front and back pages.",
+  "keywords": [
+    "duplex",
+    "fronts",
+    "backs",
+    "combine",
+    "double-sided",
+    "alternate",
+    "mix"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 2,
+    "reorderable": true,
+    "hint": "Add the fronts first, then the backs. If you turned the whole pile over to scan the backs, they are in reverse order."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "reverse": {
+        "type": "boolean",
+        "title": "Second file is in reverse order",
+        "default": true
+      }
+    },
+    "required": [
+      "reverse"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Interleave"
+  },
+  "limits": {
+    "files": 2
+  }
+}

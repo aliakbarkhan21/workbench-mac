@@ -1,0 +1,184 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "image-converter",
+  "name": "Image Converter",
+  "category": "images",
+  "description": "Convert or compress photos and compare sizes.",
+  "keywords": [
+    "jpeg",
+    "jpg",
+    "png",
+    "webp",
+    "avif",
+    "heic",
+    "heif",
+    "batch",
+    "format",
+    "compress",
+    "compressor",
+    "optimize",
+    "quality"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "title": "Action",
+        "enum": [
+          "convert",
+          "compress"
+        ],
+        "default": "convert",
+        "ui": {
+          "control": "segmented"
+        }
+      },
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "webp",
+        "ui": {
+          "control": "segmented",
+          "showWhen": {
+            "operation": [
+              "convert"
+            ]
+          }
+        },
+        "enum": [
+          "jpeg",
+          "png",
+          "webp",
+          "avif"
+        ]
+      },
+      "quality": {
+        "type": "integer",
+        "title": "Quality",
+        "default": 85,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "format": [
+              "jpeg",
+              "webp",
+              "avif"
+            ],
+            "operation": [
+              "convert"
+            ]
+          },
+          "unit": "%"
+        },
+        "minimum": 1,
+        "maximum": 100
+      },
+      "background": {
+        "type": "string",
+        "title": "Transparency background",
+        "default": "#ffffff",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "format": [
+              "jpeg"
+            ],
+            "operation": [
+              "convert"
+            ]
+          }
+        },
+        "pattern": "^#[a-fA-F0-9]{6}$"
+      },
+      "compressionQuality": {
+        "type": "integer",
+        "title": "Compression quality",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 78,
+        "ui": {
+          "control": "slider",
+          "unit": "%",
+          "showWhen": {
+            "operation": [
+              "compress"
+            ]
+          }
+        }
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "format",
+      "quality",
+      "background"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Convert"
+  }
+}

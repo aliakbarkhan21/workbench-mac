@@ -1,0 +1,92 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "id-generator",
+  "name": "UUID and Nano ID",
+  "category": "developer",
+  "description": "Create unique identifiers in bulk.",
+  "keywords": [
+    "uuid",
+    "guid",
+    "nanoid",
+    "v4",
+    "v7",
+    "unique"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "type": {
+        "type": "string",
+        "title": "Type",
+        "default": "v4",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "v4": "UUID v4",
+            "v7": "UUID v7",
+            "nano": "Nano ID"
+          }
+        },
+        "enum": [
+          "v4",
+          "v7",
+          "nano"
+        ]
+      },
+      "length": {
+        "type": "integer",
+        "title": "Length",
+        "default": 21,
+        "ui": {
+          "showWhen": {
+            "type": [
+              "nano"
+            ]
+          }
+        },
+        "minimum": 4,
+        "maximum": 128
+      },
+      "count": {
+        "type": "integer",
+        "title": "Amount",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 1000
+      }
+    },
+    "required": [
+      "type",
+      "length",
+      "count"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "filename": "ids.txt"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true,
+    "verb": "Generate"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "lorem-ipsum",
+  "name": "Lorem Ipsum",
+  "category": "text",
+  "description": "Generate placeholder text.",
+  "keywords": [
+    "dummy",
+    "filler",
+    "sample",
+    "placeholder"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "type": "string",
+        "title": "Unit",
+        "default": "paragraphs",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "paragraphs",
+          "sentences",
+          "words"
+        ]
+      },
+      "count": {
+        "type": "integer",
+        "title": "Amount",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "classic": {
+        "type": "boolean",
+        "title": "Start with Lorem ipsum",
+        "default": true
+      }
+    },
+    "required": [
+      "unit",
+      "count",
+      "classic"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true,
+    "verb": "Generate"
+  }
+}

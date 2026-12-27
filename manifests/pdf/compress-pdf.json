@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "compress-pdf",
+  "name": "Compress PDF",
+  "category": "pdf",
+  "description": "Shrink PDFs by reducing the pictures inside.",
+  "keywords": [
+    "reduce",
+    "smaller",
+    "size",
+    "optimize",
+    "shrink"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "Text stays sharp and selectable. PDFs without large pictures shrink very little."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "level": {
+        "type": "string",
+        "title": "Compression",
+        "default": "balanced",
+        "enum": [
+          "light",
+          "balanced",
+          "strong"
+        ],
+        "ui": {
+          "labels": {
+            "light": "Light, for printing",
+            "balanced": "Balanced",
+            "strong": "Strong, for screens"
+          }
+        }
+      }
+    },
+    "required": [
+      "level"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Compress"
+  }
+}

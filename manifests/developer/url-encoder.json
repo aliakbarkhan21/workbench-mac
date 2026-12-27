@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "url-encoder",
+  "name": "URL Encoder",
+  "category": "developer",
+  "description": "Escape or decode URL characters.",
+  "keywords": [
+    "decode",
+    "percent",
+    "query string",
+    "uri"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Mode",
+        "default": "encode",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "encode",
+          "decode"
+        ]
+      },
+      "scope": {
+        "type": "string",
+        "title": "Input is",
+        "default": "value",
+        "ui": {
+          "control": "segmented",
+          "showWhen": {
+            "mode": [
+              "encode"
+            ]
+          },
+          "labels": {
+            "value": "One value",
+            "url": "Full URL"
+          }
+        },
+        "enum": [
+          "value",
+          "url"
+        ]
+      },
+      "plus": {
+        "type": "boolean",
+        "title": "Read + as a space",
+        "default": false,
+        "ui": {
+          "showWhen": {
+            "mode": [
+              "decode"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "mode",
+      "scope",
+      "plus"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

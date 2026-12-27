@@ -1,0 +1,97 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "find-replace",
+  "name": "Find and Replace",
+  "category": "text",
+  "description": "Replace text or patterns throughout.",
+  "keywords": [
+    "search",
+    "substitute",
+    "regex",
+    "swap"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      },
+      {
+        "mime": "application/json",
+        "extensions": [
+          ".json"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "find": {
+        "type": "string",
+        "title": "Find",
+        "default": ""
+      },
+      "replace": {
+        "type": "string",
+        "title": "Replace with",
+        "default": ""
+      },
+      "case": {
+        "type": "boolean",
+        "title": "Match case",
+        "default": false
+      },
+      "word": {
+        "type": "boolean",
+        "title": "Whole words",
+        "default": false
+      },
+      "regex": {
+        "type": "boolean",
+        "title": "Regular expression",
+        "default": false
+      }
+    },
+    "required": [
+      "find",
+      "replace",
+      "case",
+      "word",
+      "regex"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

@@ -1,0 +1,135 @@
+@import "tailwindcss";
+:root {
+  font-size: 14px;
+  font-synthesis: none;
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+body {
+  font-family: "Archivo Variable", sans-serif;
+}
+button,
+a,
+.line,
+.row,
+kbd,
+[role="status"],
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button,
+a {
+  cursor: pointer;
+  justify-content: center;
+}
+button:disabled {
+  cursor: default;
+}
+svg {
+  flex: none;
+}
+h2 {
+  margin-right: auto;
+}
+section,
+form,
+dialog {
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.empty {
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 96px;
+  color: var(--muted);
+}
+.line {
+  min-height: 40px;
+  font-size: 13px;
+  justify-content: start;
+}
+.line + .line {
+  border-top: 1px solid var(--line);
+}
+textarea,
+input:not([type="range"]),
+select,
+.bordered {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 8px 12px;
+  min-width: 0;
+  background: var(--paper);
+}
+input,
+select,
+textarea,
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+input[type="color"] {
+  height: 36px;
+  padding: 4px;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+label,
+legend {
+  font-weight: 500;
+  font-size: 13px;
+  width: 100%;
+}
+label input,
+label select {
+  font-weight: 400;
+}
+legend b {
+  float: right;
+}
+.segments {
+  display: flex;
+  background: var(--nav);
+  border: 1px solid var(--line);
+}
+.segments button {
+  flex: 1;
+}
+.segments button[aria-pressed="true"] {
+  background: var(--paper);
+}
+.row {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+[role="alert"],
+[role="status"] {
+  overflow-wrap: anywhere;
+}
+.drop {
+  flex-direction: column;
+  text-align: center;
+}
+.drop > * {
+  pointer-events: none;
+}
+dialog {
+  width: min(560px, 94vw);
+  max-height: 75dvh;
+  top: 16%;
+  margin: 0 auto;
+  padding: 0;
+}
+dialog button:has(> svg:only-child) {
+  min-width: 32px;
+}
+progress {
+  display: block;
+  height: 8px;
+}

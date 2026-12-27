@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "file-checksums",
+  "name": "File Checksums",
+  "category": "files",
+  "description": "Calculate checksums and compare them with an expected value.",
+  "keywords": [
+    "hash",
+    "sha256",
+    "sha-256",
+    "sha512",
+    "sha1",
+    "md5",
+    "crc32",
+    "verify",
+    "integrity",
+    "digest"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "*/*",
+        "extensions": []
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "algorithm": {
+        "type": "string",
+        "title": "Algorithm",
+        "default": "sha256",
+        "enum": [
+          "sha256",
+          "sha512",
+          "sha1",
+          "md5",
+          "crc32"
+        ],
+        "ui": {
+          "labels": {
+            "sha256": "SHA-256",
+            "sha512": "SHA-512",
+            "sha1": "SHA-1",
+            "md5": "MD5",
+            "crc32": "CRC32"
+          }
+        }
+      },
+      "expected": {
+        "type": "string",
+        "title": "Expected checksum",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "Optional, to compare"
+        }
+      }
+    },
+    "required": [
+      "algorithm",
+      "expected"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Calculate"
+  },
+  "limits": {
+    "files": 500
+  }
+}

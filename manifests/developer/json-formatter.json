@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "json-formatter",
+  "name": "JSON Formatter",
+  "category": "developer",
+  "description": "Format, minify or validate JSON.",
+  "keywords": [
+    "pretty",
+    "json",
+    "code",
+    "minify",
+    "lint",
+    "validate"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "application/json",
+        "extensions": [
+          ".json"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "label": "JSON",
+    "editor": "code"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Mode",
+        "default": "format",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "format",
+          "minify",
+          "validate"
+        ]
+      },
+      "indent": {
+        "type": "string",
+        "title": "Indentation",
+        "default": "2 spaces",
+        "ui": {
+          "control": "select",
+          "showWhen": {
+            "mode": [
+              "format"
+            ]
+          }
+        },
+        "enum": [
+          "2 spaces",
+          "4 spaces",
+          "tabs"
+        ]
+      }
+    },
+    "required": [
+      "mode",
+      "indent"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "code",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": true,
+    "filename": "output.json"
+  },
+  "execution": {
+    "mode": "instant"
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

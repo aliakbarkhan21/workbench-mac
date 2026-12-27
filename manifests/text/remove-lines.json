@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "remove-lines",
+  "name": "Remove Lines",
+  "category": "text",
+  "description": "Delete duplicate and empty lines.",
+  "keywords": [
+    "dedupe",
+    "duplicates",
+    "unique",
+    "blank",
+    "list"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "duplicates": {
+        "type": "boolean",
+        "title": "Remove duplicates",
+        "default": true
+      },
+      "empty": {
+        "type": "boolean",
+        "title": "Remove empty lines",
+        "default": true
+      },
+      "case": {
+        "type": "boolean",
+        "title": "Match case",
+        "default": true
+      },
+      "trim": {
+        "type": "boolean",
+        "title": "Ignore spaces at line ends",
+        "default": true
+      }
+    },
+    "required": [
+      "duplicates",
+      "empty",
+      "case",
+      "trim"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

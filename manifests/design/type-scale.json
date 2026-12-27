@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "type-scale",
+  "name": "Type Scale",
+  "category": "design",
+  "description": "Create font sizes from one ratio.",
+  "keywords": [
+    "typography",
+    "font size",
+    "rem",
+    "modular",
+    "heading"
+  ],
+  "icon": "palette",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "base": {
+        "type": "number",
+        "title": "Base size (px)",
+        "default": 16,
+        "minimum": 8,
+        "maximum": 40
+      },
+      "ratio": {
+        "type": "string",
+        "title": "Ratio",
+        "default": "major third",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "minor second": "Minor second (1.067)",
+            "major second": "Major second (1.125)",
+            "minor third": "Minor third (1.2)",
+            "major third": "Major third (1.25)",
+            "perfect fourth": "Perfect fourth (1.333)",
+            "augmented fourth": "Augmented fourth (1.414)",
+            "perfect fifth": "Perfect fifth (1.5)",
+            "golden ratio": "Golden ratio (1.618)"
+          }
+        },
+        "enum": [
+          "minor second",
+          "major second",
+          "minor third",
+          "major third",
+          "perfect fourth",
+          "augmented fourth",
+          "perfect fifth",
+          "golden ratio"
+        ]
+      },
+      "up": {
+        "type": "integer",
+        "title": "Larger steps",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 10
+      },
+      "down": {
+        "type": "integer",
+        "title": "Smaller steps",
+        "default": 2,
+        "minimum": 0,
+        "maximum": 4
+      }
+    },
+    "required": [
+      "base",
+      "ratio",
+      "up",
+      "down"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "scale",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "gradient-generator",
+  "name": "Gradient Generator",
+  "category": "design",
+  "description": "Design a CSS gradient.",
+  "keywords": [
+    "colour",
+    "linear",
+    "radial",
+    "conic",
+    "background"
+  ],
+  "icon": "palette",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "none",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "type": {
+        "type": "string",
+        "title": "Type",
+        "default": "linear",
+        "ui": {
+          "control": "segmented"
+        },
+        "enum": [
+          "linear",
+          "radial",
+          "conic"
+        ]
+      },
+      "angle": {
+        "type": "integer",
+        "title": "Angle",
+        "default": 90,
+        "ui": {
+          "control": "slider",
+          "unit": "°",
+          "showWhen": {
+            "type": [
+              "linear",
+              "conic"
+            ]
+          }
+        },
+        "minimum": 0,
+        "maximum": 360
+      },
+      "start": {
+        "type": "string",
+        "title": "Start color",
+        "default": "#2743b8",
+        "ui": {
+          "control": "swatch"
+        }
+      },
+      "three": {
+        "type": "boolean",
+        "title": "Add a middle color",
+        "default": false
+      },
+      "middle": {
+        "type": "string",
+        "title": "Middle color",
+        "default": "#8a5fd0",
+        "ui": {
+          "control": "swatch",
+          "showWhen": {
+            "three": [
+              true
+            ]
+          }
+        }
+      },
+      "end": {
+        "type": "string",
+        "title": "End color",
+        "default": "#f2a65a",
+        "ui": {
+          "control": "swatch"
+        }
+      }
+    },
+    "required": [
+      "type",
+      "angle",
+      "start",
+      "three",
+      "middle",
+      "end"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "code",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "label": "CSS"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "pages-per-sheet",
+  "name": "Pages per Sheet",
+  "category": "pdf",
+  "description": "Arrange several pages on each sheet for printing.",
+  "keywords": [
+    "n-up",
+    "handout",
+    "print",
+    "layout",
+    "booklet",
+    "2-up",
+    "4-up"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "count": {
+        "type": "string",
+        "title": "Pages on each sheet",
+        "default": "2",
+        "enum": [
+          "2",
+          "4",
+          "6",
+          "9"
+        ],
+        "ui": {
+          "labels": {
+            "2": "2",
+            "4": "4",
+            "6": "6",
+            "9": "9"
+          }
+        }
+      },
+      "paper": {
+        "type": "string",
+        "title": "Paper",
+        "default": "a4",
+        "enum": [
+          "a4",
+          "letter"
+        ],
+        "ui": {
+          "labels": {
+            "a4": "A4",
+            "letter": "US Letter"
+          }
+        }
+      },
+      "margin": {
+        "type": "integer",
+        "title": "Margin (mm)",
+        "default": 8,
+        "minimum": 0,
+        "maximum": 40
+      },
+      "border": {
+        "type": "boolean",
+        "title": "Draw a line around each page",
+        "default": false
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "All, or 1-3, 5, odd"
+        }
+      }
+    },
+    "required": [
+      "count",
+      "paper",
+      "margin",
+      "border",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Arrange"
+  }
+}

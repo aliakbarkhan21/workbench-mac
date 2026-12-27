@@ -1,0 +1,145 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "page-numbers",
+  "name": "Page Numbers",
+  "category": "pdf",
+  "description": "Add page numbers to a PDF.",
+  "keywords": [
+    "numbering",
+    "footer",
+    "header",
+    "paginate",
+    "count"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "style": {
+        "type": "string",
+        "title": "Style",
+        "default": "number",
+        "enum": [
+          "number",
+          "page",
+          "total",
+          "page-total"
+        ],
+        "ui": {
+          "labels": {
+            "number": "1",
+            "page": "Page 1",
+            "total": "1 / 10",
+            "page-total": "Page 1 of 10"
+          }
+        }
+      },
+      "position": {
+        "type": "string",
+        "title": "Position",
+        "default": "bottom center",
+        "enum": [
+          "top left",
+          "top center",
+          "top right",
+          "bottom left",
+          "bottom center",
+          "bottom right"
+        ],
+        "ui": {
+          "labels": {
+            "top left": "Top left",
+            "top center": "Top center",
+            "top right": "Top right",
+            "bottom left": "Bottom left",
+            "bottom center": "Bottom center",
+            "bottom right": "Bottom right"
+          }
+        }
+      },
+      "start": {
+        "type": "integer",
+        "title": "Start at",
+        "default": 1,
+        "minimum": 0,
+        "maximum": 99999
+      },
+      "size": {
+        "type": "integer",
+        "title": "Text size (pt)",
+        "default": 11,
+        "minimum": 6,
+        "maximum": 48
+      },
+      "color": {
+        "type": "string",
+        "title": "Text color",
+        "default": "#111111",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "ui": {
+          "control": "color"
+        }
+      },
+      "margin": {
+        "type": "integer",
+        "title": "Distance from edge (mm)",
+        "default": 10,
+        "minimum": 2,
+        "maximum": 60
+      },
+      "pages": {
+        "type": "string",
+        "title": "Pages",
+        "default": "",
+        "maxLength": 200,
+        "ui": {
+          "placeholder": "All, or 2- to skip the cover"
+        }
+      }
+    },
+    "required": [
+      "style",
+      "position",
+      "start",
+      "size",
+      "color",
+      "margin",
+      "pages"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "pdf",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Number"
+  }
+}

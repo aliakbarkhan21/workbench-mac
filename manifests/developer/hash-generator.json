@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "hash-generator",
+  "name": "Hash Generator",
+  "category": "developer",
+  "description": "Compute MD5 and SHA digests of text.",
+  "keywords": [
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512",
+    "checksum",
+    "digest"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "encoding": {
+        "type": "string",
+        "title": "Encoding",
+        "default": "hex",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "base64": "Base64"
+          }
+        },
+        "enum": [
+          "hex",
+          "base64"
+        ]
+      }
+    },
+    "required": [
+      "encoding"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "rows",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

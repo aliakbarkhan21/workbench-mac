@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "slug-generator",
+  "name": "Slug Generator",
+  "category": "text",
+  "description": "Turn titles into clean URL slugs.",
+  "keywords": [
+    "permalink",
+    "url",
+    "seo",
+    "filename"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Enter one title per line…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "separator": {
+        "type": "string",
+        "title": "Separator",
+        "default": "-",
+        "ui": {
+          "control": "segmented",
+          "labels": {
+            "-": "Hyphen",
+            "_": "Underscore"
+          }
+        },
+        "enum": [
+          "-",
+          "_"
+        ]
+      },
+      "lower": {
+        "type": "boolean",
+        "title": "Lowercase",
+        "default": true
+      },
+      "ascii": {
+        "type": "boolean",
+        "title": "ASCII only",
+        "default": false
+      },
+      "length": {
+        "type": "integer",
+        "title": "Maximum length (0 for none)",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "separator",
+      "lower",
+      "ascii",
+      "length"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

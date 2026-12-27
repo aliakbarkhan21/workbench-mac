@@ -1,0 +1,166 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "solid-background-remover",
+  "name": "Solid Background Remover",
+  "category": "images",
+  "description": "Make a uniform colour transparent or isolate ink on paper.",
+  "keywords": [
+    "erase",
+    "white",
+    "cutout",
+    "key",
+    "green",
+    "screen",
+    "signature",
+    "scan",
+    "background",
+    "remove",
+    "alpha",
+    "transparent"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "title": "Subject",
+        "default": "colour",
+        "enum": [
+          "colour",
+          "ink"
+        ],
+        "ui": {
+          "labels": {
+            "colour": "Solid background",
+            "ink": "Scanned signature"
+          }
+        }
+      },
+      "color": {
+        "type": "string",
+        "title": "Background colour",
+        "default": "#ffffff",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "mode": [
+              "colour"
+            ]
+          }
+        }
+      },
+      "tolerance": {
+        "type": "integer",
+        "title": "Tolerance",
+        "default": 24,
+        "minimum": 0,
+        "maximum": 254,
+        "ui": {
+          "control": "slider"
+        }
+      },
+      "feather": {
+        "type": "integer",
+        "title": "Edge softness",
+        "default": 8,
+        "minimum": 0,
+        "maximum": 80,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "mode": [
+              "colour"
+            ]
+          }
+        }
+      },
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "png",
+        "enum": [
+          "png",
+          "webp"
+        ],
+        "ui": {
+          "control": "segmented"
+        }
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "mode",
+      "color",
+      "tolerance",
+      "feather",
+      "format"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Remove"
+  }
+}

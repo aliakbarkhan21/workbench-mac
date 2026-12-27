@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "jwt-decoder",
+  "name": "JWT Decoder",
+  "category": "developer",
+  "description": "Read the claims inside a JSON Web Token.",
+  "keywords": [
+    "token",
+    "json web token",
+    "bearer",
+    "auth",
+    "claims"
+  ],
+  "icon": "braces",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "label": "JWT",
+    "placeholder": "Paste a token here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {},
+    "required": []
+  },
+  "output": {
+    "kind": "text",
+    "preview": "code",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "label": "JSON",
+    "filename": "token.json"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

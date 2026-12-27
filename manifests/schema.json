@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "name",
+    "category",
+    "description",
+    "keywords",
+    "icon",
+    "runsIn",
+    "screen",
+    "input",
+    "options",
+    "output",
+    "execution"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "type": "string"
+    },
+    "category": {
+      "pattern": "^[a-z]+$",
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "icon": {
+      "type": "string"
+    },
+    "runsIn": {
+      "enum": [
+        "browser",
+        "server"
+      ]
+    },
+    "screen": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "kind",
+        "accept",
+        "multiple",
+        "minFiles"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "text",
+            "files",
+            "none"
+          ]
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "reorderable": {
+          "type": "boolean"
+        },
+        "minFiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accept": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mime",
+              "extensions"
+            ],
+            "properties": {
+              "mime": {
+                "type": "string"
+              },
+              "extensions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "second": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placeholder": {
+          "type": "string",
+          "minLength": 1
+        },
+        "editor": {
+          "const": "code"
+        },
+        "preview": {
+          "enum": [
+            "names",
+            "contents"
+          ]
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": [
+        "properties",
+        "type",
+        "additionalProperties"
+      ],
+      "properties": {
+        "type": {
+          "const": "object"
+        },
+        "additionalProperties": {
+          "const": false
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "type",
+              "title"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "boolean",
+                  "integer",
+                  "number"
+                ]
+              },
+              "secret": {
+                "type": "boolean"
+              }
+            },
+            "if": {
+              "required": [
+                "secret"
+              ],
+              "properties": {
+                "secret": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "string"
+                },
+                "default": false,
+                "enum": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "kind",
+        "preview",
+        "delivery",
+        "sendTo"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "text",
+            "files"
+          ]
+        },
+        "preview": {
+          "type": "string"
+        },
+        "delivery": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sendTo": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "instant",
+            "job"
+          ]
+        },
+        "verb": {
+          "type": "string",
+          "minLength": 1
+        },
+        "live": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fileBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batchBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pixels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

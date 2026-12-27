@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "favicon-set",
+  "name": "Favicon Set",
+  "category": "images",
+  "description": "Create six PNG sizes and a multi-size ICO in one ZIP.",
+  "keywords": [
+    "favicon",
+    "icon",
+    "ico",
+    "web",
+    "browser",
+    "app",
+    "apple",
+    "png",
+    "sizes"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 1,
+    "reorderable": false
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "fit": {
+        "type": "string",
+        "title": "Square layout",
+        "default": "pad",
+        "enum": [
+          "pad",
+          "crop"
+        ],
+        "ui": {
+          "labels": {
+            "pad": "Fit with transparent padding",
+            "crop": "Crop to centre"
+          }
+        }
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "fit"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Generate"
+  },
+  "limits": {
+    "files": 1
+  }
+}

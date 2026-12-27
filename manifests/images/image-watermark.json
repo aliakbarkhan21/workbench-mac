@@ -1,0 +1,226 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "image-watermark",
+  "name": "Image Watermark",
+  "category": "images",
+  "description": "Add text or use the first image as a logo on the rest.",
+  "keywords": [
+    "watermark",
+    "branding",
+    "logo",
+    "copyright",
+    "stamp",
+    "text",
+    "overlay",
+    "batch"
+  ],
+  "icon": "image",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "image/jpeg",
+        "extensions": [
+          ".jpg",
+          ".jpeg"
+        ]
+      },
+      {
+        "mime": "image/png",
+        "extensions": [
+          ".png"
+        ]
+      },
+      {
+        "mime": "image/webp",
+        "extensions": [
+          ".webp"
+        ]
+      },
+      {
+        "mime": "image/avif",
+        "extensions": [
+          ".avif"
+        ]
+      },
+      {
+        "mime": "image/heic",
+        "extensions": [
+          ".heic",
+          ".heif"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": true
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mark": {
+        "type": "string",
+        "title": "Watermark",
+        "default": "text",
+        "enum": [
+          "text",
+          "logo"
+        ],
+        "ui": {
+          "labels": {
+            "text": "Text",
+            "logo": "First file as logo"
+          }
+        }
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "default": "© Studio",
+        "maxLength": 128,
+        "ui": {
+          "showWhen": {
+            "mark": [
+              "text"
+            ]
+          }
+        }
+      },
+      "color": {
+        "type": "string",
+        "title": "Text colour",
+        "default": "#ffffff",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "mark": [
+              "text"
+            ]
+          }
+        }
+      },
+      "position": {
+        "type": "string",
+        "title": "Position",
+        "default": "bottom right",
+        "enum": [
+          "top left",
+          "top right",
+          "centre",
+          "bottom left",
+          "bottom right"
+        ]
+      },
+      "scale": {
+        "type": "integer",
+        "title": "Width (%)",
+        "default": 24,
+        "minimum": 5,
+        "maximum": 90,
+        "ui": {
+          "control": "slider"
+        }
+      },
+      "opacity": {
+        "type": "integer",
+        "title": "Opacity (%)",
+        "default": 80,
+        "minimum": 1,
+        "maximum": 100,
+        "ui": {
+          "control": "slider"
+        }
+      },
+      "format": {
+        "type": "string",
+        "title": "Output format",
+        "default": "png",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "png": "PNG",
+            "webp": "WebP",
+            "avif": "AVIF",
+            "jpeg": "JPEG"
+          }
+        },
+        "enum": [
+          "jpeg",
+          "png",
+          "webp",
+          "avif"
+        ]
+      },
+      "quality": {
+        "type": "integer",
+        "title": "Quality",
+        "default": 85,
+        "ui": {
+          "control": "slider",
+          "showWhen": {
+            "format": [
+              "jpeg",
+              "webp",
+              "avif"
+            ]
+          },
+          "unit": "%"
+        },
+        "minimum": 1,
+        "maximum": 100
+      },
+      "background": {
+        "type": "string",
+        "title": "Transparency background",
+        "default": "#ffffff",
+        "ui": {
+          "control": "color",
+          "showWhen": {
+            "format": [
+              "jpeg"
+            ]
+          }
+        },
+        "pattern": "^#[a-fA-F0-9]{6}$"
+      },
+      "removeLocation": {
+        "type": "boolean",
+        "title": "Remove location data",
+        "default": true
+      }
+    },
+    "required": [
+      "mark",
+      "text",
+      "color",
+      "position",
+      "scale",
+      "opacity",
+      "format",
+      "quality",
+      "background"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "image",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Watermark"
+  }
+}

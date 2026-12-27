@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "case-converter",
+  "name": "Case Converter",
+  "category": "text",
+  "description": "Change capitalization or code naming style.",
+  "keywords": [
+    "uppercase",
+    "lowercase",
+    "title case",
+    "camelcase",
+    "snake_case",
+    "kebab-case",
+    "capitalize"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "style": {
+        "type": "string",
+        "title": "Style",
+        "default": "title",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "sentence": "Sentence case",
+            "title": "Title Case",
+            "lower": "lower case",
+            "upper": "UPPER CASE",
+            "camel": "camelCase",
+            "pascal": "PascalCase",
+            "snake": "snake_case",
+            "constant": "CONSTANT_CASE",
+            "kebab": "kebab-case"
+          }
+        },
+        "enum": [
+          "sentence",
+          "title",
+          "lower",
+          "upper",
+          "camel",
+          "pascal",
+          "snake",
+          "constant",
+          "kebab"
+        ]
+      }
+    },
+    "required": [
+      "style"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "text",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

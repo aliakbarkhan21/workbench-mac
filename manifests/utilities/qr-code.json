@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "qr-code",
+  "name": "QR Code Generator",
+  "category": "utilities",
+  "description": "Turn text or a link into a QR code.",
+  "keywords": [
+    "barcode",
+    "link",
+    "scan",
+    "svg",
+    "png"
+  ],
+  "icon": "calculator",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Enter text or a link…"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "correction": {
+        "type": "string",
+        "title": "Error correction",
+        "default": "medium",
+        "ui": {
+          "control": "select",
+          "labels": {
+            "low": "Low (7%)",
+            "medium": "Medium (15%)",
+            "quartile": "Quartile (25%)",
+            "high": "High (30%)"
+          }
+        },
+        "enum": [
+          "low",
+          "medium",
+          "quartile",
+          "high"
+        ]
+      },
+      "margin": {
+        "type": "integer",
+        "title": "Margin (modules)",
+        "default": 4,
+        "minimum": 0,
+        "maximum": 20
+      },
+      "size": {
+        "type": "integer",
+        "title": "PNG size (pixels)",
+        "default": 1024,
+        "minimum": 128,
+        "maximum": 4096
+      }
+    },
+    "required": [
+      "correction",
+      "margin",
+      "size"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "svg",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "filename": "qr-code.svg"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  }
+}

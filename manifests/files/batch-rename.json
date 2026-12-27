@@ -1,0 +1,191 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "batch-rename",
+  "name": "Batch Rename",
+  "category": "files",
+  "description": "Rename copies of your files with rules you preview first.",
+  "keywords": [
+    "rename",
+    "names",
+    "number",
+    "sequence",
+    "prefix",
+    "suffix",
+    "replace",
+    "bulk"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "*/*",
+        "extensions": []
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": true,
+    "preview": "names"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "New name",
+        "default": "",
+        "maxLength": 100,
+        "ui": {
+          "placeholder": "Keep current names"
+        }
+      },
+      "find": {
+        "type": "string",
+        "title": "Find",
+        "default": "",
+        "maxLength": 100,
+        "ui": {
+          "placeholder": "Text to replace"
+        }
+      },
+      "replace": {
+        "type": "string",
+        "title": "Replace with",
+        "default": "",
+        "maxLength": 100
+      },
+      "case": {
+        "type": "string",
+        "title": "Letter case",
+        "default": "keep",
+        "enum": [
+          "keep",
+          "lower",
+          "upper",
+          "title"
+        ],
+        "ui": {
+          "labels": {
+            "keep": "Keep as is",
+            "lower": "lowercase",
+            "upper": "UPPERCASE",
+            "title": "Title Case"
+          }
+        }
+      },
+      "prefix": {
+        "type": "string",
+        "title": "Add before",
+        "default": "",
+        "maxLength": 100
+      },
+      "suffix": {
+        "type": "string",
+        "title": "Add after",
+        "default": "",
+        "maxLength": 100
+      },
+      "number": {
+        "type": "string",
+        "title": "Numbering",
+        "default": "none",
+        "enum": [
+          "none",
+          "before",
+          "after"
+        ],
+        "ui": {
+          "labels": {
+            "none": "None",
+            "before": "Before the name",
+            "after": "After the name"
+          }
+        }
+      },
+      "start": {
+        "type": "integer",
+        "title": "Start at",
+        "default": 1,
+        "minimum": 0,
+        "maximum": 999999,
+        "ui": {
+          "showWhen": {
+            "number": [
+              "before",
+              "after"
+            ]
+          }
+        }
+      },
+      "digits": {
+        "type": "integer",
+        "title": "Digits",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 6,
+        "ui": {
+          "showWhen": {
+            "number": [
+              "before",
+              "after"
+            ]
+          }
+        }
+      },
+      "extension": {
+        "type": "string",
+        "title": "Extension",
+        "default": "keep",
+        "enum": [
+          "keep",
+          "lower",
+          "upper"
+        ],
+        "ui": {
+          "labels": {
+            "keep": "Keep as is",
+            "lower": "lowercase",
+            "upper": "UPPERCASE"
+          }
+        }
+      }
+    },
+    "required": [
+      "name",
+      "find",
+      "replace",
+      "case",
+      "prefix",
+      "suffix",
+      "number",
+      "start",
+      "digits",
+      "extension"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "combined",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Rename"
+  },
+  "limits": {
+    "files": 500
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "text-diff",
+  "name": "Text Diff",
+  "category": "text",
+  "description": "Compare two versions line by line.",
+  "keywords": [
+    "compare",
+    "difference",
+    "changes",
+    "patch"
+  ],
+  "icon": "type",
+  "runsIn": "browser",
+  "screen": "generic",
+  "input": {
+    "kind": "text",
+    "accept": [
+      {
+        "mime": "text/plain",
+        "extensions": [
+          ".txt",
+          ".md",
+          ".csv",
+          ".log"
+        ]
+      },
+      {
+        "mime": "application/json",
+        "extensions": [
+          ".json"
+        ]
+      }
+    ],
+    "multiple": false,
+    "minFiles": 0,
+    "reorderable": false,
+    "placeholder": "Paste or type text here…",
+    "second": "Changed"
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spaces": {
+        "type": "boolean",
+        "title": "Ignore spaces at line ends",
+        "default": false
+      },
+      "case": {
+        "type": "boolean",
+        "title": "Ignore case",
+        "default": false
+      }
+    },
+    "required": [
+      "spaces",
+      "case"
+    ]
+  },
+  "output": {
+    "kind": "text",
+    "preview": "diff",
+    "batch": "combined",
+    "delivery": [
+      "copy",
+      "download"
+    ],
+    "sendTo": false,
+    "filename": "changes.patch"
+  },
+  "execution": {
+    "mode": "instant",
+    "live": true
+  },
+  "limits": {
+    "fileBytes": 5000000,
+    "files": 1
+  }
+}

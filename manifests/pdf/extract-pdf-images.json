@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "id": "extract-pdf-images",
+  "name": "Extract PDF Images",
+  "category": "pdf",
+  "description": "Save the pictures embedded in a PDF.",
+  "keywords": [
+    "photos",
+    "pictures",
+    "embedded",
+    "export",
+    "jpg",
+    "png"
+  ],
+  "icon": "files",
+  "runsIn": "server",
+  "screen": "generic",
+  "input": {
+    "kind": "files",
+    "accept": [
+      {
+        "mime": "application/pdf",
+        "extensions": [
+          ".pdf"
+        ]
+      }
+    ],
+    "multiple": true,
+    "minFiles": 1,
+    "reorderable": false,
+    "hint": "JPEG pictures come out exactly as they are stored. To export whole pages, use PDF to Images."
+  },
+  "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "small": {
+        "type": "boolean",
+        "title": "Skip pictures under 32 pixels",
+        "default": true
+      }
+    },
+    "required": [
+      "small"
+    ]
+  },
+  "output": {
+    "kind": "files",
+    "preview": "files",
+    "batch": "per-file",
+    "delivery": [
+      "download",
+      "folder",
+      "zip"
+    ],
+    "sendTo": true
+  },
+  "execution": {
+    "mode": "job",
+    "weight": "heavy",
+    "cancellable": true,
+    "verb": "Extract"
+  }
+}
