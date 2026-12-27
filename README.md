@@ -21,7 +21,7 @@ Drop a file on the home screen and WorkBench suggests the tools that accept it. 
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 22.12 or newer. Setup downloads the dependencies, so it needs the internet once. After that WorkBench works offline. To stop it, choose **Quit WorkBench** in Settings.
+You need [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 22.12 or newer. Setup downloads the dependencies, so it needs the internet once. After that WorkBench works offline. It quits by itself about 30 seconds after you close its last tab, which clears results you have not saved. A running job finishes first, and its result stays for 10 minutes. To stop it yourself, choose **Quit WorkBench** in Settings.
 
 ### Mac with Apple Silicon
 

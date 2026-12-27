@@ -174,6 +174,14 @@ export async function api(path: string, body?: unknown) {
   if (path === "session") token = data.token;
   return data;
 }
+/** Tells the server that this tab is closing. The request outlives the page. */
+export const goodbye = () =>
+  void fetch("/api/goodbye", {
+    method: "POST",
+    headers: { "X-Workbench": token },
+    body: "{}",
+    keepalive: true,
+  }).catch(() => {});
 function readable(bytes: Uint8Array) {
   try {
     // Streaming tolerates a character cut off at the end of the sample.

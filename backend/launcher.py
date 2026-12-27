@@ -52,20 +52,39 @@ def claim(lock):
 
 
 def reopen():
+    """Show the server that is already running. Returns False if none answers."""
+    try:
+        port = int((HOME / "port").read_text())
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=0.4)
+        conn.request("GET", "/api/session")
+        info = json.load(conn.getresponse())
+        conn.close()
+    except (ValueError, OSError, http.client.HTTPException):
+        return False
+    if info.get("application") != "WorkBench":
+        return False
+    browse(port)
+    return True
+
+
+def claim_or_reopen(lock):
+    """Returns True when this process should serve. Waits out one that is quitting."""
     for _ in range(80):
         try:
-            port = int((HOME / "port").read_text())
-            conn = http.client.HTTPConnection("127.0.0.1", port, timeout=0.4)
-            conn.request("GET", "/api/session")
-            info = json.load(conn.getresponse())
-            conn.close()
-            if info.get("application") == "WorkBench":
-                browse(port)
-                return
-        except (ValueError, OSError, http.client.HTTPException):
-            pass
+            claim(lock)
+            return True
+        except OSError:
+            if reopen():
+                return False
         time.sleep(0.1)
     raise SystemExit("WorkBench is starting or shutting down. Try again shortly.")
+
+
+class Server(uvicorn.Server):
+    async def shutdown(self, sockets=None):
+        # Open tabs hold a response that ends only once the app is closing.
+        self.config.app.state.runner.closing = True
+        await super().shutdown(sockets)
 
 
 async def serve(sock):
@@ -74,7 +93,7 @@ async def serve(sock):
     def shutdown():
         server.should_exit = True
 
-    server = uvicorn.Server(
+    server = Server(
         uvicorn.Config(
             create(port, shutdown=shutdown),
             access_log=False,
@@ -142,10 +161,8 @@ def main():
         raise SystemExit(f"Run {SETUP} first.")
     HOME.mkdir(parents=True, exist_ok=True)
     with (HOME / "server.lock").open("a") as lock:
-        try:
-            claim(lock)
-        except OSError:
-            return reopen()
+        if not claim_or_reopen(lock):
+            return
         try:
             with bind() as sock:
                 asyncio.run(serve(sock))

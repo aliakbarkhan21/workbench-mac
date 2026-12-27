@@ -39,7 +39,7 @@ jobs:
           export PHOTO="$RUNNER_TEMP/photo.jpg"
           ../.venv/Scripts/python -c "import sys; from PIL import Image; Image.open('../tests/fixtures/sky.jpg').convert('RGB').resize((2400, 1600)).save(sys.argv[1])" "$PHOTO"
           failed=0
-          for suite in browser review screens tools images files pdf; do
+          for suite in browser quit review screens tools images files pdf; do
             echo "== $suite"
             node tests/$suite.mjs || { echo "::error::$suite.mjs failed"; failed=1; }
           done

@@ -72,8 +72,8 @@ export function SettingsPage({
           />
         </label>
         <p>
-          New results stay available for this duration or until you quit. Saved
-          files stay in the output folder.
+          New results stay available for this duration or until WorkBench quits.
+          Saved files stay in the output folder.
         </p>
         <button className="primary self-start">Save settings</button>
       </form>
@@ -101,6 +101,10 @@ export function SettingsPage({
         <div>
           <h2>Local server</h2>
           <code>127.0.0.1:{location.port}</code>
+          <p>
+            Quits by itself about 30 seconds after you close the last WorkBench
+            tab. A running job finishes first.
+          </p>
         </div>
         <button
           className="plain"

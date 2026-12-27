@@ -19,7 +19,10 @@ SERVER = """
 import os, sys
 from pathlib import Path
 from backend import launcher
+from backend.core import presence
 root = Path(sys.argv[1])
+presence.LIMIT = float(os.environ.get("IDLE_LIMIT", presence.LIMIT))
+presence.STEP = 0.1
 (root / "dist/frontend/dist").mkdir(parents=True, exist_ok=True)
 (root / "dist/frontend/dist/index.html").touch()
 launcher.ROOT = root / "dist"
@@ -41,6 +44,99 @@ def get(port):
     return json.load(conn.getresponse())
 
 
+@pytest.fixture
+def start(tmp_path):
+    """Open WorkBench the way the app does. Returns the port and server process."""
+    started = []
+
+    def run():
+        started.append(launch(tmp_path))
+        return started[-1]
+
+    yield run
+    if not stopped(tmp_path, 0.1):
+        os.kill(started[-1][1], signal.SIGTERM)
+
+
+def launch(root):
+    command = [sys.executable, "-c", SERVER, str(root)]
+    starter = [
+        sys.executable,
+        "-c",
+        "import sys; from backend.launcher import background; background(sys.argv[1:])",
+        *command,
+    ]
+    subprocess.run(starter, cwd=launcher.ROOT, check=True, timeout=30)
+    port, pid, _ = map(int, (root / "opened").read_text().splitlines()[-1].split())
+    return port, pid
+
+
+def stopped(root, seconds=10):
+    for _ in range(int(seconds * 10)):
+        if not (root / "port").exists():
+            return True
+        time.sleep(0.1)
+    return False
+
+
+def quit(port):
+    token = get(port)["token"]
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    conn.request(
+        "POST",
+        "/api/quit",
+        headers={
+            "Origin": f"http://127.0.0.1:{port}",
+            "X-Workbench": token,
+            "Content-Length": "0",
+        },
+    )
+    assert json.load(conn.getresponse()) == {"warning": False}
+    conn.close()
+
+
+def open_tab(port):
+    """Hold the connection a WorkBench page keeps while it is open."""
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    conn.request("GET", "/api/presence")
+    response = conn.getresponse()
+    assert response.status == 200
+    assert response.readline().startswith(b":")
+    return conn, response
+
+
+def close_tab(tab):
+    for part in reversed(tab):
+        part.close()
+
+
+def test_quits_after_the_last_tab_closes_and_starts_again(tmp_path, start, monkeypatch):
+    monkeypatch.setenv("IDLE_LIMIT", "1.5")
+    port, first = start()
+    one, two = open_tab(port), open_tab(port)
+    close_tab(one)
+    assert not stopped(tmp_path, 4)
+    close_tab(two)
+    assert stopped(tmp_path)
+
+    port, second = start()
+    assert second != first
+    assert get(port)["application"] == "WorkBench"
+    assert stopped(tmp_path)
+
+
+def test_quitting_ignores_open_tabs_and_reopening_starts_afresh(tmp_path, start):
+    port, first = start()
+    tab = open_tab(port)
+    quit(port)
+    port, second = start()
+    assert second != first
+    assert get(port)["application"] == "WorkBench"
+    close_tab(tab)
+    quit(port)
+    assert stopped(tmp_path)
+
+
 def test_background_server_outlives_starter_and_reopens(tmp_path):
     command = [sys.executable, "-c", SERVER, str(tmp_path)]
     starter = [
@@ -60,24 +156,8 @@ def test_background_server_outlives_starter_and_reopens(tmp_path):
         opens = (tmp_path / "opened").read_text().splitlines()
         assert [int(line.split()[0]) for line in opens] == [port, port]
 
-        token = get(port)["token"]
-        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
-        conn.request(
-            "POST",
-            "/api/quit",
-            headers={
-                "Origin": f"http://127.0.0.1:{port}",
-                "X-Workbench": token,
-                "Content-Length": "0",
-            },
-        )
-        assert json.load(conn.getresponse()) == {"warning": False}
-        conn.close()
-        for _ in range(100):
-            if not (tmp_path / "port").exists():
-                break
-            time.sleep(0.1)
-        assert not (tmp_path / "port").exists()
+        quit(port)
+        assert stopped(tmp_path)
     except BaseException:
         os.kill(pid, signal.SIGTERM)
         raise

@@ -82,6 +82,10 @@ class Runner:
     def active(self):
         return any(j["state"] in ACTIVE for j in self.jobs.values())
 
+    def reading(self):
+        """A download or save is under way. It can outlast its tab."""
+        return any(self.readers.values())
+
     def sweep(self):
         now = time.time()
         self.leases = {k: v for k, v in self.leases.items() if v[1] > now}

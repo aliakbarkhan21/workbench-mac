@@ -4,11 +4,12 @@ import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from backend.core import presence
 from backend.core.database import HOME, Store, routes
 from backend.core.registry import tools
 from backend.core.system import fix_types
@@ -23,16 +24,26 @@ TOKEN = secrets.token_urlsafe(32)
 def create(port=8765, home=HOME, shutdown=None):
     store = Store(home)
     runner = Runner(home, store)
+    present = presence.Presence()
+
+    async def quit_when_left():
+        while not present.idle(runner.active(), runner.reading()):
+            await asyncio.sleep(presence.STEP)
+        runner.closing = True
+        shutdown()
 
     @asynccontextmanager
     async def lifespan(app):
         if runner.base.exists():
             shutil.rmtree(runner.base)
-        task = asyncio.create_task(runner.cleanup())
+        tasks = [asyncio.create_task(runner.cleanup())]
+        if shutdown:
+            tasks.append(asyncio.create_task(quit_when_left()))
         try:
             yield
         finally:
-            task.cancel()
+            for task in tasks:
+                task.cancel()
             await runner.stop()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -47,6 +58,7 @@ def create(port=8765, home=HOME, shutdown=None):
             or h.get("sec-fetch-site", "none") not in ("none", "same-origin")
         ):
             return JSONResponse({}, 403)
+        present.seen()
         path = request.url.path
         if request.method not in ("GET", "HEAD"):
             if h.get("origin") != "http://" + host or h.get("x-workbench") != TOKEN:
@@ -90,7 +102,30 @@ def create(port=8765, home=HOME, shutdown=None):
 
     @app.get("/api/session")
     def session():
+        if runner.closing:
+            raise HTTPException(503, "WorkBench is shutting down.")
         return {"application": "WorkBench", "token": TOKEN}
+
+    @app.get("/api/presence")
+    async def tab():
+        """Open tabs hold this response. Closing the last one ends it."""
+
+        async def hold():
+            present.tabs += 1
+            try:
+                yield ": open\n\n"
+                while not runner.closing:
+                    await asyncio.sleep(0.5)
+                yield "event: quit\ndata:\n\n"
+            finally:
+                present.tabs -= 1
+
+        return StreamingResponse(hold(), media_type="text/event-stream")
+
+    @app.post("/api/goodbye")
+    def goodbye():
+        present.goodbye()
+        return {}
 
     @app.get("/api/tools")
     def catalog():
