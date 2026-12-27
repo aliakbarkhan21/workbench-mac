@@ -1,6 +1,6 @@
 # WorkBench
 
-72 everyday tools for PDFs, images, files, text and code, running entirely on your own Mac. WorkBench opens in your browser, but nothing you put into it leaves the machine.
+72 everyday tools for PDFs, images, files, text and code, running entirely on your own Mac or Windows PC. WorkBench opens in your browser, but nothing you put into it leaves the machine.
 
 ![WorkBench home screen, with one color block per category](docs/images/home.png)
 
@@ -17,23 +17,46 @@
 | Files | 6 | Checksums, ZIPs, batch rename, find duplicates |
 | Security | 3 | Passwords, passphrases, secret keys |
 
-Drop a file on the home screen and WorkBench suggests the tools that accept it. Press ⌘K to search. **Send to** passes a result to another tool.
+Drop a file on the home screen and WorkBench suggests the tools that accept it. Press ⌘K, or Ctrl K on Windows, to search. **Send to** passes a result to another tool.
 
 ## Install
 
-You need a Mac with Apple Silicon, [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 22.12 or newer. With Homebrew:
+You need [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 22.12 or newer. Setup downloads the dependencies, so it needs the internet once. After that WorkBench works offline. To stop it, choose **Quit WorkBench** in Settings.
+
+### Mac with Apple Silicon
 
 ```sh
 brew install uv node
-git clone https://github.com/aliakbarkhan21/workbench-mac.git
-cd workbench-mac
+git clone https://github.com/aliakbarkhan21/workbench-app.git
+cd workbench-app
 ./setup.command
 open WorkBench.app
 ```
 
-Setup downloads the dependencies, so it needs the internet once. After that WorkBench works offline. To stop it, choose **Quit WorkBench** in Settings.
+### Windows 10 or 11 with an Intel or AMD processor
 
-Run `./setup.command` again after pulling an update or moving the folder. Intel Macs, Windows and Linux are not supported.
+In PowerShell, install the requirements:
+
+```powershell
+winget install --id Git.Git -e
+winget install --id astral-sh.uv -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id Microsoft.VCRedist.2015+.x64 -e
+```
+
+Open a new PowerShell window, then:
+
+```powershell
+git clone https://github.com/aliakbarkhan21/workbench-app.git
+cd workbench-app
+.\setup.bat
+```
+
+Open the **WorkBench** shortcut in that folder. Windows keeps its data in `%LOCALAPPDATA%\WorkBench`.
+
+### Updates
+
+Quit WorkBench, pull the update and run setup again. Do the same after moving the folder. Intel Macs and Linux are not supported.
 
 ## Privacy
 
@@ -52,7 +75,7 @@ Run `./setup.command` again after pulling an update or moving the folder. Intel 
 
 The frontend is React, TypeScript and Vite. The backend is Python and FastAPI, with PyMuPDF, pikepdf and Pillow doing the file work. Each tool is a JSON manifest in `manifests/` plus one handler, and a shared page builds the form from the manifest.
 
-Run the tests:
+Run the tests. On Windows, use `.venv\Scripts\python -m pytest -q` for the first line:
 
 ```sh
 .venv/bin/pytest -q

@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { once } from "node:events";
 import { spawn, execFileSync } from "node:child_process";
 import { PNG } from "pngjs";
+import { python } from "./python.mjs";
 const home = mkdtempSync(tmpdir() + "/wb-photo-");
 const captures = "../.impeccable/review/phase-3a/";
 const catalog = {
@@ -19,7 +20,6 @@ const catalog = {
   "image-resizer": ["source.jpg"],
   "image-converter": ["source.heic"],
 };
-const python = "../.venv/bin/python";
 execFileSync(python, [
   "-c",
   `
@@ -134,7 +134,7 @@ try {
     const manifest = JSON.parse(
       readFileSync("../manifests/images/" + id + ".json"),
     );
-    await page.keyboard.press("Meta+k");
+    await page.keyboard.press("ControlOrMeta+k");
     await page.getByRole("searchbox").fill(manifest.name);
     await page.keyboard.press("Enter");
     await page
@@ -280,7 +280,7 @@ try {
     const show = async (tool, file, run) => {
       await page.goto(url);
       await page.locator(".finder input").waitFor();
-      await page.keyboard.press("Meta+k");
+      await page.keyboard.press("ControlOrMeta+k");
       await page.getByRole("searchbox").fill(tool);
       await page.keyboard.press("Enter");
       await page
@@ -372,5 +372,5 @@ try {
   await browser?.close();
   server.kill();
   await exit;
-  rmSync(home, { recursive: true, force: true });
+  rmSync(home, { recursive: true, force: true, maxRetries: 20 });
 }

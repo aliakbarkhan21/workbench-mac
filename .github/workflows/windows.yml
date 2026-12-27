@@ -1,0 +1,46 @@
+name: Windows
+on:
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: python -m pip install --quiet uv
+      - name: Set up the way a user does
+        run: ./setup.bat < /dev/null
+      - name: Start from the shortcut and quit
+        shell: powershell
+        run: ./tests/shortcut.ps1
+      - name: Backend tests
+        if: ${{ !cancelled() }}
+        run: .venv/Scripts/python -m pytest -q
+      - name: Frontend tests
+        if: ${{ !cancelled() }}
+        run: cd frontend && npm test
+      - name: Browser tests
+        if: ${{ !cancelled() }}
+        run: |
+          cd frontend
+          export PHOTO="$RUNNER_TEMP/photo.jpg"
+          ../.venv/Scripts/python -c "import sys; from PIL import Image; Image.open('../tests/fixtures/sky.jpg').convert('RGB').resize((2400, 1600)).save(sys.argv[1])" "$PHOTO"
+          failed=0
+          for suite in browser review screens tools images files pdf; do
+            echo "== $suite"
+            node tests/$suite.mjs || { echo "::error::$suite.mjs failed"; failed=1; }
+          done
+          exit $failed

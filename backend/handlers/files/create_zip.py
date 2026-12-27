@@ -27,6 +27,7 @@ def run(paths, out, options, progress, limits, warn):
                 path, unique(original(path), used), strict_timestamps=False
             )
             info.compress_type = method
+            info.create_system = 3
             # Uploaded copies are private to this app. Extracted files should not be.
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             with path.open("rb") as src, archive.open(info, "w") as dest:

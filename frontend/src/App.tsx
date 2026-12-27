@@ -23,6 +23,7 @@ import {
   drafts,
   api,
   find,
+  mac,
   type Prefs,
   type Item,
   type Tool,
@@ -209,7 +210,13 @@ export default function App() {
             <span>Search tools</span>
             <span>
               <kbd>
-                <Command />K
+                {mac ? (
+                  <>
+                    <Command />K
+                  </>
+                ) : (
+                  "Ctrl K"
+                )}
               </kbd>
             </span>
           </button>

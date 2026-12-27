@@ -75,6 +75,7 @@ def run(paths, out, options, progress, limits, warn):
                         f"--- Page {n} ---\n{text}\n" for n, text in enumerate(pages, 1)
                     ),
                     encoding="utf-8",
+                    newline="\n",
                 )
             else:
                 name = unique(stem + "-searchable.pdf", used)

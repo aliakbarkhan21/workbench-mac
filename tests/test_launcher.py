@@ -1,3 +1,4 @@
+import base64
 import http.client
 import json
 import os
@@ -6,12 +7,12 @@ import signal
 import subprocess
 import sys
 import time
-from pathlib import Path
+from pathlib import PurePosixPath
 
 import pytest
 from PIL import Image
 
-from backend import launcher, macapp
+from backend import launcher, macapp, winapp
 
 # Runs the real launcher against a temporary home, recording browser opens.
 SERVER = """
@@ -27,7 +28,8 @@ real = launcher.create
 launcher.create = lambda port, shutdown: real(port, home=root, shutdown=shutdown)
 def browse(port):
     with (root / "opened").open("a") as f:
-        f.write(f"{port} {os.getpid()} {os.getsid(0)}\\n")
+        session = os.getsid(0) if hasattr(os, "getsid") else 0
+        f.write(f"{port} {os.getpid()} {session}\\n")
 launcher.browse = browse
 launcher.main()
 """
@@ -50,7 +52,8 @@ def test_background_server_outlives_starter_and_reopens(tmp_path):
     subprocess.run(starter, cwd=launcher.ROOT, check=True, timeout=30)
     port, pid, session = map(int, (tmp_path / "opened").read_text().split())
     try:
-        assert session == pid != os.getsid(0)
+        if sys.platform != "win32":
+            assert session == pid != os.getsid(0)
         assert get(port)["application"] == "WorkBench"
 
         subprocess.run(starter, cwd=launcher.ROOT, check=True, timeout=30)
@@ -102,6 +105,41 @@ def test_app_builds_and_rebuilds(tmp_path):
     subprocess.run(["/usr/bin/codesign", "--verify", str(app)], check=True)
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="needs Windows shortcuts")
+def test_shortcut_builds_and_rebuilds(tmp_path):
+    root = tmp_path / "Ali's & Łukasz 工具"
+    root.mkdir()
+    winapp.build(root)
+    link = winapp.build(root)
+    # PowerShell writes ASCII so the console code page cannot change the answer.
+    script = """
+$folder = (New-Object -ComObject Shell.Application).NameSpace($env:ROOT)
+$link = $folder.ParseName('WorkBench.lnk').GetLink
+$icon = ''
+[void]$link.GetIconLocation([ref]$icon)
+$found = @($link.Path, $link.Arguments, $link.WorkingDirectory)
+$bytes = [Text.Encoding]::UTF8.GetBytes($found -join '|')
+[Convert]::ToBase64String($bytes)
+"""
+    answer = subprocess.run(
+        ["powershell", "-NoProfile", "-Command", script],
+        env=os.environ | {"ROOT": str(root)},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    target, arguments, folder = base64.b64decode(answer).decode().split("|")
+    assert link == root / "WorkBench.lnk"
+    assert target == str(root / ".venv/Scripts/pythonw.exe")
+    assert arguments == "-m backend.launcher --background"
+    assert folder == str(root)
+
+
+def test_icon_has_every_windows_size():
+    with Image.open(winapp.ROOT / "assets/WorkBench.ico") as icon:
+        assert {(16, 16), (32, 32), (48, 48), (256, 256)} <= icon.info["sizes"]
+
+
 def test_app_uses_the_workbench_icon(tmp_path, monkeypatch):
     app = tmp_path / "WorkBench.app"
     (app / "Contents/Resources").mkdir(parents=True)
@@ -130,4 +168,6 @@ def test_app_uses_the_workbench_icon(tmp_path, monkeypatch):
 
 
 def test_app_script_escapes_the_folder():
-    assert r'quoted form of "/a \"b\" \\c"' in macapp.script(Path('/a "b" \\c'))
+    assert r'quoted form of "/a \"b\" \\c"' in macapp.script(
+        PurePosixPath('/a "b" \\c')
+    )

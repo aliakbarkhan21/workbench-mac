@@ -29,7 +29,7 @@ def run(paths, out, options, progress, limits, warn):
                 f"{original(path)}: {empty:,} of {len(pages):,} pages had no text. Scanned pages need OCR PDF first."
             )
         name = unique(PurePath(original(path)).stem + ".txt", used)
-        (out / name).write_text("\n".join(parts), encoding="utf-8")
+        (out / name).write_text("\n".join(parts), encoding="utf-8", newline="\n")
         return [name]
 
     return each(paths, progress, warn, work)

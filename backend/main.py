@@ -11,10 +11,12 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.core.database import HOME, Store, routes
 from backend.core.registry import tools
+from backend.core.system import fix_types
 from backend.jobs.runner import Runner
 from backend.jobs.preview import preview
 
 ROOT = Path(__file__).resolve().parents[1]
+fix_types()
 TOKEN = secrets.token_urlsafe(32)
 
 

@@ -11,10 +11,10 @@ import {
 import { tmpdir } from "node:os";
 import { once } from "node:events";
 import { spawn, execFileSync } from "node:child_process";
+import { python } from "./python.mjs";
 const home = mkdtempSync(tmpdir() + "/wb-pdf-");
 const samples = home + "/samples/";
 const captures = process.env.CAPTURE_DIR ?? "../.impeccable/review/phase-4/";
-const python = "../.venv/bin/python";
 mkdirSync(samples);
 execFileSync(python, [
   "-c",
@@ -385,5 +385,5 @@ try {
   await browser?.close();
   server.kill();
   await exit;
-  rmSync(home, { recursive: true, force: true });
+  rmSync(home, { recursive: true, force: true, maxRetries: 20 });
 }

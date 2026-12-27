@@ -1,9 +1,7 @@
 import asyncio
-import fcntl
 import http.client
 import json
 import os
-import resource
 import socket
 import subprocess
 import sys
@@ -13,12 +11,21 @@ import time
 import uvicorn
 
 from backend.core.database import HOME
+from backend.core.system import SETUP, WINDOWS
 from backend.main import ROOT, create
+
+if WINDOWS:
+    import msvcrt
+else:
+    import fcntl
+    import resource
 
 
 def bind():
     sock = socket.socket()
-    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    # On Windows SO_REUSEADDR would let another program take over the port.
+    option = socket.SO_EXCLUSIVEADDRUSE if WINDOWS else socket.SO_REUSEADDR
+    sock.setsockopt(socket.SOL_SOCKET, option, 1)
     try:
         sock.bind(("127.0.0.1", 8765))
     except OSError:
@@ -28,7 +35,20 @@ def bind():
 
 
 def browse(port):
-    subprocess.run(["/usr/bin/open", f"http://127.0.0.1:{port}/"], check=True)
+    url = f"http://127.0.0.1:{port}/"
+    if WINDOWS:
+        os.startfile(url)
+    else:
+        subprocess.run(["/usr/bin/open", url], check=True)
+
+
+def claim(lock):
+    """Hold the lock until the process ends. Raises OSError when it is taken."""
+    if WINDOWS:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 def reopen():
@@ -78,6 +98,15 @@ async def serve(sock):
 
 def background(command=(sys.executable, "-m", "backend.launcher")):
     """Start the server in its own session, then return once it is ready."""
+    # A hidden console of its own keeps the server and its workers off the screen.
+    detached = (
+        {
+            "creationflags": subprocess.CREATE_NO_WINDOW
+            | subprocess.CREATE_NEW_PROCESS_GROUP
+        }
+        if WINDOWS
+        else {"start_new_session": True}
+    )
     # An unlinked file keeps later server errors off disk and off a closed pipe.
     with tempfile.TemporaryFile() as errors:
         child = subprocess.Popen(
@@ -86,7 +115,7 @@ def background(command=(sys.executable, "-m", "backend.launcher")):
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=errors,
-            start_new_session=True,
+            **detached,
         )
         if child.stdout.readline() or child.wait() == 0:
             return
@@ -97,6 +126,8 @@ def background(command=(sys.executable, "-m", "backend.launcher")):
 
 def allow_files(wanted=4096):
     """macOS allows 256 open files by default. A 500 file batch needs more."""
+    if WINDOWS:
+        return
     soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
     if hard != resource.RLIM_INFINITY:
         wanted = min(wanted, hard)
@@ -108,12 +139,12 @@ def main():
     os.umask(0o077)
     allow_files()
     if not (ROOT / "frontend/dist/index.html").exists():
-        raise SystemExit("Run setup.command first.")
+        raise SystemExit(f"Run {SETUP} first.")
     HOME.mkdir(parents=True, exist_ok=True)
     with (HOME / "server.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            claim(lock)
+        except OSError:
             return reopen()
         try:
             with bind() as sock:
@@ -122,5 +153,20 @@ def main():
             (HOME / "port").unlink(missing_ok=True)
 
 
+def alert(reason):
+    import ctypes
+
+    error_icon = 0x10
+    ctypes.windll.user32.MessageBoxW(
+        None, reason, "WorkBench could not start", error_icon
+    )
+
+
 if __name__ == "__main__":
-    background() if "--background" in sys.argv[1:] else main()
+    try:
+        background() if "--background" in sys.argv[1:] else main()
+    except (Exception, SystemExit) as reason:
+        # The Windows shortcut has no console to show this in.
+        if WINDOWS and sys.stderr is None:
+            alert(str(reason))
+        raise

@@ -86,5 +86,6 @@ def run(paths, out, options, progress, limits, warn):
     # The layout shasum and similar tools read back.
     name = f"checksums-{algorithm}.txt"
     text = "".join(f"{value}  {file}\n" for file, value in rows)
-    (out / name).write_text(text, encoding="utf-8")
+    # Checksum programs refuse Windows line endings.
+    (out / name).write_text(text, encoding="utf-8", newline="\n")
     return [name]

@@ -264,7 +264,9 @@ def test_browse_and_extract(client, tmp_path):
     client.post("/api/settings", json={"folder": str(target)})
     for _ in range(2):
         assert client.post(f"/api/jobs/{j['id']}/save", json={}).is_success
-    found = sorted(str(p.relative_to(target)) for p in target.rglob("*") if p.is_file())
+    found = sorted(
+        p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()
+    )
     assert found == sorted(
         f"{top}/{name}"
         for top in ("trip", "trip (1)")

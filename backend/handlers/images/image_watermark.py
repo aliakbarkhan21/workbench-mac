@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -6,15 +7,20 @@ from backend.jobs.errors import BadInput
 
 from .pipeline import background_in, batch, load, match_canvas, read_profile, setup
 
+FONTS = (
+    Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
+    Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts/arialbd.ttf",
+)
+
 
 def lettering(text, color):
     if not text.strip():
         raise BadInput("Enter watermark text or choose a logo.")
     size = 160
-    path = Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")
+    path = next((p for p in FONTS if p.exists()), None)
     font = (
         ImageFont.truetype(str(path), size)
-        if path.exists()
+        if path
         else ImageFont.load_default(size=size)
     )
     l, t, r, b = font.getbbox(text)

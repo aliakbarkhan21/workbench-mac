@@ -1,3 +1,4 @@
+export const mac = /Mac/.test(navigator.platform);
 export type Field = {
   type: string;
   title: string;

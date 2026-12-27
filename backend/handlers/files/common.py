@@ -21,7 +21,7 @@ def size(count):
 
 
 def unique(name, used):
-    """Number a repeated name. Mac folders treat upper and lower case as equal."""
+    """Number a repeated name. Mac and Windows folders treat upper and lower case as equal."""
     path = PurePath(name)
     n = 0
     while name.casefold() in used:

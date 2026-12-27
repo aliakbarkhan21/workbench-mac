@@ -6,7 +6,7 @@ import stat
 import zipfile
 from contextlib import contextmanager
 from dataclasses import dataclass
-from pathlib import PurePath
+from pathlib import PurePosixPath
 
 from backend.core.names import clean
 from backend.jobs.errors import BadInput
@@ -88,7 +88,7 @@ def place(info, name, files, folders):
     parts = [clean(p) for p in name.replace("\\", "/").split("/") if p not in ("", ".")]
     if not parts:
         return "", "Blocked: unsafe path"
-    path = PurePath(*parts)
+    path = PurePosixPath(*parts)
     parents = {str(p).casefold() for p in path.parents} - {"."}
     if parents & files or str(path).casefold() in folders:
         return "", "Blocked: conflicts with another entry"
@@ -129,7 +129,9 @@ def listing(archive, stem, limits):
         junk = name.startswith("__MACOSX/") or name.split("/")[-1] == ".DS_Store"
         entries.append(Entry(info, name, target, problem, junk))
     # Give loose files a folder of their own, unless the ZIP already has one.
-    tops = {PurePath(e.target).parts[0] for e in entries if e.target and not e.junk}
+    tops = {
+        PurePosixPath(e.target).parts[0] for e in entries if e.target and not e.junk
+    }
     nested = all("/" in e.target for e in entries if e.target and not e.junk)
     if not (nested and len(tops) == 1):
         for e in entries:

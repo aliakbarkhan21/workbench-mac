@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Power } from "lucide-react";
-import { api, type Prefs } from "../lib";
+import { api, mac, type Prefs } from "../lib";
 export function SettingsPage({
   prefs,
   refresh,
@@ -45,7 +45,7 @@ export function SettingsPage({
           >
             {["system", "light", "dark"].map((t) => (
               <option key={t} value={t}>
-                {t === "system" ? "Follow macOS" : t}
+                {t === "system" ? `Follow ${mac ? "macOS" : "Windows"}` : t}
               </option>
             ))}
           </select>

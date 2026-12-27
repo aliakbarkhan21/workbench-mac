@@ -14,6 +14,7 @@ from fastapi.responses import Response, StreamingResponse
 
 from backend.core.names import clean
 from backend.core.registry import handlers, root, tools, validate_options
+from backend.core.system import roomy
 from backend.jobs.uploads import uploads
 
 ACTIVE = ("queued", "running")
@@ -36,6 +37,7 @@ def fresh(folder, name):
 
 
 def export(files, folder, root=None):
+    folder = roomy(folder)
     folder.mkdir(parents=True, exist_ok=True)
     base = folder
     tops = {}
@@ -69,7 +71,7 @@ def export(files, folder, root=None):
 class Runner:
     def __init__(self, home, store):
         self.store = store
-        self.base = home / "sessions"
+        self.base = roomy(home / "sessions")
         self.jobs = {}
         self.tasks = {}
         self.readers = {}
@@ -87,6 +89,9 @@ class Runner:
         for key, j in list(self.jobs.items()):
             if key in held:
                 continue
+            if j.get("state") in ("error", "cancelled"):
+                # Windows can hold a stopped worker's files for a moment longer.
+                shutil.rmtree(self.base / key, ignore_errors=True)
             if j.get("expires", float("inf")) <= time.time() and not self.readers.get(
                 key
             ):
@@ -104,7 +109,11 @@ class Runner:
         for t in list(self.tasks.values()):
             t.cancel()
         await asyncio.gather(*self.tasks.values(), return_exceptions=True)
-        shutil.rmtree(self.base, ignore_errors=True)
+        for _ in range(20):
+            shutil.rmtree(self.base, ignore_errors=True)
+            if not self.base.exists():
+                break
+            await asyncio.sleep(0.1)
 
     def result(self, key, index):
         j = self.jobs.get(key)
@@ -178,6 +187,8 @@ class Runner:
                     if "job" in item:
                         os.link(src, dest)
                     else:
+                        # Windows cannot move a file that is still open.
+                        upload.file.close()
                         os.rename(upload.file.name, dest)
                         with suppress(KeyError, TypeError, ValueError, OverflowError):
                             modified = item["modified"] / 1000
@@ -374,7 +385,7 @@ class Runner:
                 if i != self.jobs[key]["bundle"]
             ]
             folder = Path(self.store.get()["settings"]["folder"])
-            if folder.resolve().is_relative_to(self.base.resolve()):
+            if roomy(folder.resolve()).is_relative_to(roomy(self.base.resolve())):
                 problem("Choose a folder outside temporary storage.")
             self.readers[key] = self.readers.get(key, 0) + 1
             try:

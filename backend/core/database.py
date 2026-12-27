@@ -9,8 +9,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .names import clean
 from .registry import tools
+from .system import data_folder
 
-HOME = Path.home() / "Library/Application Support/WorkBench"
+HOME = data_folder()
 
 
 class Settings(BaseModel):

@@ -15,6 +15,7 @@ import {
   find,
   type Item,
   type Tool,
+  mac,
   type Prefs,
 } from "../lib";
 export const formatName = (x: string) =>
@@ -296,7 +297,7 @@ export function Home({
         </div>
         <p className="local">
           <LockKeyhole />
-          Files stay on this Mac
+          Files stay on this {mac ? "Mac" : "PC"}
         </p>
       </div>
     </section>
@@ -330,7 +331,13 @@ export function Home({
           )}
           <button aria-label="Search tools" onClick={palette}>
             <kbd>
-              <Command />K
+              {mac ? (
+                <>
+                  <Command />K
+                </>
+              ) : (
+                "Ctrl K"
+              )}
             </kbd>
           </button>
         </div>,

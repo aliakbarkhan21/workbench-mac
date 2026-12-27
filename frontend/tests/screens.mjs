@@ -13,21 +13,24 @@ import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
+import { python } from "./python.mjs";
 const home = mkdtempSync(tmpdir() + "/wb-");
 const blocker = createServer();
 blocker.on("error", () => {});
 blocker.listen(8765, "127.0.0.1");
 const server = spawn(
-  ".venv/bin/python",
+  python,
   [
     "-c",
     `import backend.launcher as launch
 from pathlib import Path
-launch.HOME=Path('${home}')
+import sys
+launch.HOME=Path(sys.argv[1])
 original=launch.create
 launch.create=lambda port,shutdown:original(port,home=launch.HOME,shutdown=shutdown)
 launch.browse=lambda port:None
 launch.main()`,
+    home,
   ],
   { cwd: "..", stdio: ["ignore", "pipe", "inherit"] },
 );
@@ -71,7 +74,7 @@ try {
   const run = () => btn("Run").click();
   const output = () => page.getByRole("heading", { name: "Output" }).waitFor();
   const search = async (q) => {
-    await page.keyboard.press("Meta+k");
+    await page.keyboard.press("ControlOrMeta+k");
     await page.getByRole("searchbox").fill(q);
     await page.keyboard.press("Enter");
   };
@@ -117,7 +120,7 @@ try {
   await btn("Settings").click();
   await capture("settings");
   await btn("All blocks").click();
-  await page.keyboard.press("Meta+k");
+  await page.keyboard.press("ControlOrMeta+k");
   await page.getByRole("searchbox").waitFor();
   await capture("palette");
   await page.keyboard.press("Escape");
@@ -216,5 +219,5 @@ try {
   server.kill();
   await exit;
   blocker.close();
-  rmSync(home, { recursive: true, force: true });
+  rmSync(home, { recursive: true, force: true, maxRetries: 20 });
 }
